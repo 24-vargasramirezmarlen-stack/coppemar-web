@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoppeMar - CETis 42</title>
+
+  <!-- Google Fonts: Tipografías Cursivas y Moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome para Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* FONDO AZUL COMBINABLE Y LLAMATIVO */
+    body {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(186, 230, 253, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(56, 189, 248, 0.55) 0%, transparent 50%),
+        radial-gradient(circle at 75% 15%, rgba(178, 247, 239, 0.65) 0%, transparent 42%),
+        linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 48%, #38bdf8 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      filter: blur(50px);
+      opacity: 0.55;
+    }
+
+    body::before {
+      width: 320px;
+      height: 320px;
+      background: #0284c7;
+      top: -80px;
+      right: -60px;
+    }
+
+    body::after {
+      width: 360px;
+      height: 360px;
+      background: #1A535C;
+      bottom: -100px;
+      left: -80px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 4px solid #70C1B3;
+      border-radius: 28px;
+      padding: 30px;
+      max-width: 780px;
+      width: 100%;
+      box-shadow: 0 16px 38px rgba(2, 132, 199, 0.24);
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 28px;
+      align-items: center;
+      animation: entradaCard 0.55s ease-out;
+    }
+
+    @keyframes entradaCard {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* COLUMNA IZQUIERDA: MARCO DE IMAGEN CON ICONOS DECORATIVOS */
+    .visual-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .visual-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .imagen-marco {
+      width: 100%;
+      background: linear-gradient(145deg, #e0f2fe, #f0f9ff);
+      border-radius: 22px;
+      border: 3px solid #7dd3fc;
+      padding: 12px;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.14);
+      overflow: hidden;
+    }
+
+    .mi-imagen-custom {
+      width: 100%;
+      height: 215px;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .imagen-marco:hover .mi-imagen-custom {
+      transform: scale(1.04);
+    }
+
+    /* FILA DE ICONOS DE ANTOJOS */
+    .antojos-strip {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .antojo-pill {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 8px 4px;
+      text-align: center;
+      color: #1A535C;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .antojo-pill:hover {
+      transform: translateY(-2px);
+      background: #e0f2fe;
+      border-color: #70C1B3;
+    }
+
+    .antojo-pill i {
+      display: block;
+      font-size: 1.05rem;
+      color: #0284c7;
+      margin-bottom: 3px;
+    }
+
+    .antojo-pill span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    /* COLUMNA DERECHA: PRESENTACIÓN Y BOTÓN */
+    .info-col {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* BADGE EN TONOS AZUL Y VERDE MENTA */
+    .brand-badge {
+      background: linear-gradient(135deg, #e0f2fe 0%, #b2f7ef 100%);
+      border: 3px solid #70C1B3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 20px;
+      border-radius: 50px;
+      gap: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.18);
+    }
+
+    .brand-badge svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .brand-badge span {
+      font-family: 'Pacifico', cursive;
+      font-weight: 400;
+      color: #1A535C;
+      font-size: 1.1rem;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #1A535C;
+      font-size: 2.75rem;
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: 0.5px;
+      text-shadow: 1px 2px 0px #e0f2fe;
+      margin-bottom: 2px;
+    }
+
+    .school-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #0284c7;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-top: 8px;
+      margin-bottom: 12px;
+      padding: 4px 12px;
+      background: #f0f9ff;
+      border-radius: 999px;
+      border: 1px solid #bae6fd;
+    }
+
+    .slogan {
+      font-family: 'Dancing Script', cursive;
+      color: #1A535C;
+      font-weight: 700;
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .highlights-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1A535C;
+    }
+
+    .highlights-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .highlights-row i {
+      color: #258071;
+    }
+
+    /* BOTÓN CONTINUAR EN AZUL/VERDE */
+    .btn-continuar {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7 0%, #1A535C 100%);
+      color: white;
+      text-decoration: none;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      padding: 13px 22px;
+      border-radius: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-continuar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgba(2, 132, 199, 0.42);
+      background: linear-gradient(135deg, #0369a1 0%, #11383e 100%);
+    }
+
+    .btn-continuar:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+        padding: 26px 22px;
+        gap: 20px;
+      }
+
+      .mi-imagen-custom {
+        height: 185px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero-card">
+
+    <!-- COLUMNA IZQUIERDA: IMAGEN DE SNOOPY E ICONOS DE ANTOJOS -->
+    <div class="visual-col">
+      <div class="imagen-marco">
+        <img src="snoopy2.jpg" alt="Imagen CoppeMar" class="mi-imagen-custom">
+      </div>
+
+      <div class="antojos-strip">
+        <div class="antojo-pill">
+          <i class="fa-solid fa-burger"></i>
+          <span>Comida</span>
+        </div>
+        <div class="antojo-pill">
+          <i class="fa-solid fa-bottle-water"></i>
+          <span>Bebidas</span>
+        </div>
+        <div class="antojo-pill">
+          <i class="fa-solid fa-cookie-bite"></i>
+          <span>Snacks</span>
+        </div>
+        <div class="antojo-pill">
+          <i class="fa-solid fa-candy-cane"></i>
+          <span>Dulces</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA: ENCABEZADO, ESLOGAN Y CONTINUAR -->
+    <div class="info-col">
+      <div class="brand-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1A535C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-2z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>CoppeMar</span>
+      </div>
+
+      <h1>CoppeMar</h1>
+      <div class="school-tag">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>CETis 42</span>
+      </div>
+
+      <p class="slogan">✨ ¡Lo mejor aquí para tu antojo escolar! ✨</p>
+
+      <div class="highlights-row">
+        <span><i class="fa-solid fa-store"></i> Cooperativa</span>
+        <span><i class="fa-solid fa-bolt"></i> Rápido y fresco</span>
+      </div>
+
+      <a href="pagina2.html" class="btn-continuar">
+        <span>Continuar</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+
+  </div>
+
+</body>
+</html>

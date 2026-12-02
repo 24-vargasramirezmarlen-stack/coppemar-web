@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenidos a CoppeMar</title>
+
+  <!-- Google Fonts: Tipografías Cursivas y Moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome para Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* FONDO AZUL DEL TONO PEDIDO */
+    body {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(224, 242, 254, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.45) 0%, transparent 50%),
+        radial-gradient(circle at 75% 15%, rgba(125, 211, 252, 0.75) 0%, transparent 42%),
+        linear-gradient(135deg, #bae6fd 0%, #7dd3fc 52%, #38bdf8 100%);
+      background-attachment: fixed;
+      background-color: #7dd3fc;
+      padding: 30px 15px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      filter: blur(55px);
+      opacity: 0.42;
+    }
+
+    body::before {
+      width: 340px;
+      height: 340px;
+      background: #0284c7;
+      top: -90px;
+      right: -70px;
+    }
+
+    body::after {
+      width: 360px;
+      height: 360px;
+      background: #0369a1;
+      bottom: -100px;
+      left: -80px;
+    }
+
+    /* CONTENEDOR PRINCIPAL CON BORDE VERDE MENTA */
+    .container {
+      max-width: 760px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 4px solid #70C1B3;
+      border-radius: 26px;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(2, 132, 199, 0.24);
+      animation: entradaSuave 0.5s ease-out;
+    }
+
+    @keyframes entradaSuave {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .top-school-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #e0f7fa, #b2f7ef);
+      color: #1A535C;
+      border: 2px solid #70C1B3;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .top-school-pill i {
+      color: #0284c7;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .header-icon-bubble {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #e0f7fa;
+      border: 2px solid #70C1B3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 10px rgba(112, 193, 179, 0.25);
+    }
+
+    h2 {
+      font-family: 'Pacifico', cursive;
+      color: #1A535C;
+      font-size: 2.25rem;
+      font-weight: 400;
+      line-height: 1.25;
+      text-shadow: 1px 2px 0px #e0f2fe;
+    }
+
+    p.intro {
+      font-family: 'Dancing Script', cursive;
+      color: #1A535C;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    /* BARRA EXTRA DE ICONOS DE CATEGORÍAS */
+    .mini-categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .mini-cat-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      color: #1A535C;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .mini-cat-item:hover {
+      transform: translateY(-2px);
+      background: #e0f2fe;
+    }
+
+    .mini-cat-item i {
+      color: #0284c7;
+    }
+
+    .banner-promos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    /* CAJITAS INDIVIDUALES EN CELESTE Y AZUL PASTEL */
+    .card-feature {
+      background: linear-gradient(160deg, #e0f2fe 0%, #f0fdfc 100%);
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 18px 14px;
+      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.1);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-feature:hover {
+      transform: translateY(-4px);
+      border-color: #70C1B3;
+      box-shadow: 0 9px 20px rgba(2, 132, 199, 0.16);
+    }
+
+    .feature-badge-icon {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #70C1B3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 3px 8px rgba(112, 193, 179, 0.22);
+    }
+
+    .card-feature h3 {
+      font-family: 'Pacifico', cursive;
+      color: #1A535C;
+      font-size: 1.15rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .card-feature p {
+      font-size: 0.86rem;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    /* BOTÓN DE INICIO DE SESIÓN EN AZUL/VERDE */
+    .btn-login {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7 0%, #1A535C 100%);
+      color: white;
+      text-decoration: none;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.3rem;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-login span {
+      font-family: 'Pacifico', cursive;
+    }
+
+    .btn-login svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .btn-login:hover {
+      background: linear-gradient(135deg, #0369a1 0%, #11383e 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.4);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 24px 18px;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+      }
+
+      p.intro {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-school-pill">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <span>CETis 42 • Cooperativa Escolar</span>
+    </div>
+
+    <div class="header-logo">
+      <div class="header-icon-bubble"><span>🥪</span></div>
+      <h2>¡Bienvenidos a CoppeMar!</h2>
+      <div class="header-icon-bubble"><span>🥤</span></div>
+    </div>
+
+    <p class="intro">Tu cooperativa escolar digital. Tu pedido listo, fresco y al instante sin filas.</p>
+
+    <div class="mini-categories">
+      <span class="mini-cat-item"><i class="fa-solid fa-burger"></i> Comida</span>
+      <span class="mini-cat-item"><i class="fa-solid fa-bottle-water"></i> Bebidas</span>
+      <span class="mini-cat-item"><i class="fa-solid fa-cookie-bite"></i> Snacks</span>
+      <span class="mini-cat-item"><i class="fa-solid fa-candy-cane"></i> Dulces</span>
+    </div>
+
+    <!-- Sección de beneficios / Novedades -->
+    <div class="banner-promos">
+      <div class="card-feature">
+        <div class="feature-badge-icon"><span>🚀</span></div>
+        <h3>Pedidos Rápidos</h3>
+        <p>Añade tus snacks y consulta precios al instante.</p>
+      </div>
+      <div class="card-feature">
+        <div class="feature-badge-icon"><span>💳</span></div>
+        <h3>Métodos de Pago</h3>
+        <p>Efectivo en cooperativa o pago con tarjeta y transferencias.</p>
+      </div>
+      <div class="card-feature">
+        <div class="feature-badge-icon"><span>⭐</span></div>
+        <h3>Favoritos</h3>
+        <p>Guarda tus productos preferidos para comprarlos después.</p>
+      </div>
+    </div>
+
+    <!-- Enlace a la página de Inicio de Sesión existente -->
+    <a href="modificado.html" class="btn-login">
+      <span>Iniciar Sesión</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+    </a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoppeMar - CETis 42 | Bienvenidos</title>
+  
+  <!-- Google Fonts: Tipografías Cursivas y Modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome para Iconos Llamativos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* FONDO AZUL COMBINABLE, LLAMATIVO Y ELEGANTE */
+    body {
+      background: 
+        radial-gradient(circle at 15% 20%, rgba(178, 247, 239, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(112, 193, 179, 0.75) 0%, transparent 50%),
+        radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.45) 0%, transparent 40%),
+        linear-gradient(135deg, #e0f7fa 0%, #80deea 45%, #4db6ac 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #1A535C;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      filter: blur(45px);
+      opacity: 0.65;
+    }
+    body::before {
+      width: 340px;
+      height: 340px;
+      background: #0284c7;
+      top: -80px;
+      right: -60px;
+    }
+    body::after {
+      width: 380px;
+      height: 380px;
+      background: #1A535C;
+      bottom: -100px;
+      left: -80px;
+    }
+
+    /* CONTENEDOR PRINCIPAL SPLIT-CARD */
+    .main-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 20px;
+      width: 100%;
+    }
+
+    .showcase-wrapper {
+      display: flex;
+      max-width: 920px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 28px;
+      border: 3px solid #70C1B3;
+      box-shadow: 0 20px 45px rgba(26, 83, 92, 0.22);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      animation: fadeInScale 0.6s ease-out;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* PANEL IZQUIERDO: IMAGEN Y RUEDITA MUSICAL GIRATORIA */
+    .visual-panel {
+      flex: 1.1;
+      background: linear-gradient(160deg, rgba(26, 83, 92, 0.90), rgba(2, 132, 199, 0.82)),
+                  url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80') center/cover;
+      color: white;
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+      position: relative;
+    }
+
+    .visual-badge {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .visual-content {
+      text-align: center;
+    }
+
+    .visual-content h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 40px;
+      font-weight: 400;
+      margin-bottom: 4px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .visual-content .cursive-tagline {
+      font-family: 'Dancing Script', cursive;
+      font-size: 26px;
+      color: #B2F7EF;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    /* RUEDITA MUSICAL GIRATORIA */
+    .disc-player-container {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .disc-ring {
+      position: relative;
+      width: 182px;
+      height: 182px;
+      border-radius: 50%;
+      padding: 6px;
+      background: conic-gradient(from 0deg, #B2F7EF, #38bdf8, #70C1B3, #B2F7EF);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .disc-player-container:hover .disc-ring {
+      transform: scale(1.04);
+      box-shadow: 0 0 25px rgba(178, 247, 239, 0.85);
+    }
+
+    .disc-ring.spinning {
+      animation: spinDisc 6s linear infinite, glowDisc 2s ease-in-out infinite;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes glowDisc {
+      0%, 100% { box-shadow: 0 0 15px rgba(178, 247, 239, 0.6); }
+      50% { box-shadow: 0 0 32px rgba(178, 247, 239, 1); }
+    }
+
+    .hero-food-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #1A535C;
+      display: block;
+    }
+
+    .disc-center-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(26, 83, 92, 0.92);
+      border: 3px solid #B2F7EF;
+      color: #B2F7EF;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 17px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: background 0.2s, transform 0.2s;
+      z-index: 5;
+    }
+
+    .disc-player-container:hover .disc-center-btn {
+      background: #B2F7EF;
+      color: #1A535C;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .music-notes {
+      position: absolute;
+      top: -10px;
+      right: -12px;
+      background: #B2F7EF;
+      color: #1A535C;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .music-notes.visible {
+      opacity: 1;
+      animation: bounceNote 1.2s ease-in-out infinite;
+    }
+
+    @keyframes bounceNote {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(12deg); }
+    }
+
+    .sound-hint {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(178, 247, 239, 0.45);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .features-icons {
+      display: flex;
+      justify-content: space-around;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(6px);
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .feat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+
+    .feat-item i {
+      font-size: 18px;
+      color: #B2F7EF;
+    }
+
+    /* PANEL DERECHO: CAJA DE REGISTRO / LOGIN */
+    .caja-registro {
+      flex: 1;
+      padding: 35px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .caja-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .caja-header img {
+      width: 58px;
+      height: 58px;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 4px 6px rgba(112, 193, 179, 0.4));
+    }
+
+    .caja-header h2 {
+      font-family: 'Pacifico', cursive;
+      color: #1A535C;
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 2px;
+    }
+
+    .caja-header p {
+      font-family: 'Dancing Script', cursive;
+      font-size: 20px;
+      color: #0284c7;
+    }
+
+    .campo {
+      margin-bottom: 14px;
+    }
+
+    .campo label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1A535C;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .input-icon-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon-wrapper i {
+      position: absolute;
+      left: 13px;
+      color: #0284c7;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    .campo input, .campo select {
+      width: 100%;
+      padding: 11px 12px 11px 38px;
+      border: 2px solid #B2F7EF;
+      border-radius: 12px;
+      outline: none;
+      font-size: 14px;
+      background-color: #f4fbfc;
+      color: #1A535C;
+      transition: all 0.25s ease;
+    }
+
+    .campo input:focus, .campo select:focus {
+      border-color: #0284c7;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+    }
+
+    .input-icon-wrapper:focus-within i {
+      color: #1A535C;
+    }
+
+    .btn-enviar {
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7, #1A535C);
+      color: white;
+      border: none;
+      padding: 13px;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 15px rgba(2, 132, 199, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-enviar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.45);
+    }
+
+    .btn-enviar:active {
+      transform: translateY(0);
+    }
+
+    .enlace-toggle {
+      color: #1A535C;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 13.5px;
+      display: block;
+      margin-top: 16px;
+      text-align: center;
+      font-weight: 600;
+      padding: 6px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .enlace-toggle:hover {
+      background-color: #e0f7fa;
+      color: #0284c7;
+    }
+
+    .mensaje-alerta {
+      margin-top: 12px;
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 10px;
+      display: none;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .error { background-color: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+    .exito { background-color: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+
+    /* RESPONSIVE PARA CELULARES */
+    @media (max-width: 768px) {
+      .showcase-wrapper {
+        flex-direction: column;
+        max-width: 420px;
+      }
+      .visual-panel {
+        padding: 25px 20px;
+      }
+      .disc-ring {
+        width: 145px;
+        height: 145px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CENTRO DE INGRESO CON TARJETA VISUAL -->
+  <div class="main-container">
+    <div class="showcase-wrapper">
+
+      <!-- PANEL VISUAL IZQUIERDO CON RUEDITA GIRATORIA MUSICAL -->
+      <div class="visual-panel">
+        <div class="visual-badge">
+          <i class="fa-solid fa-star" style="color: #ffd166;"></i> Cooperativa Escolar Oficial
+        </div>
+
+        <div class="visual-content">
+          <h1>¡Bienvenido!</h1>
+          <span class="cursive-tagline">Tus snacks, bebidas y antojitos favoritos</span>
+          
+          <!-- RUEDITA GIRATORIA QUE EMITE LA MÚSICA RELAJANTE -->
+          <div class="disc-player-container" onclick="toggleDiscMusic()" title="Toca la ruedita para encender o apagar la música">
+            <div class="disc-ring" id="disc-ring">
+              <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Disco Musical CoppeMar" class="hero-food-img">
+            </div>
+            
+            <div class="disc-center-btn">
+              <i class="fa-solid fa-play" id="disc-icon"></i>
+            </div>
+
+            <div class="music-notes" id="music-notes">
+              <i class="fa-solid fa-music"></i>
+            </div>
+
+            <div class="sound-hint" id="disc-status">
+              <i class="fa-solid fa-compact-disc"></i> Toca la ruedita para poner música
+            </div>
+          </div>
+        </div>
+
+        <div class="features-icons">
+          <div class="feat-item">
+            <i class="fa-solid fa-burger"></i>
+            <span>Comida</span>
+          </div>
+          <div class="feat-item">
+            <i class="fa-solid fa-bottle-water"></i>
+            <span>Bebidas</span>
+          </div>
+          <div class="feat-item">
+            <i class="fa-solid fa-cookie-bite"></i>
+            <span>Snacks</span>
+          </div>
+          <div class="feat-item">
+            <i class="fa-solid fa-candy-cane"></i>
+            <span>Dulces</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL DERECHO: FORMULARIO -->
+      <div class="caja-registro">
+        <div class="caja-header">
+          <img src="https://cdn-icons-png.flaticon.com/512/590/590685.png" alt="Fresa CoppeMar">
+          <h2 id="form-title">Iniciar Sesión</h2>
+          <p id="form-subtitle">Ingresa tus datos para continuar</p>
+        </div>
+
+        <form id="auth-form">
+          <div class="campo" id="name-group" style="display: none;">
+            <label for="nombre">Nombre Completo:</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="nombre" placeholder="Ej. Karla Cruz">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo Electrónico:</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="correo" placeholder="correo@ejemplo.com">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="password">Contraseña:</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="password" placeholder="••••••••">
+            </div>
+          </div>
+
+          <div class="campo" id="confirm-pass-group" style="display: none;">
+            <label for="confirm-password">Confirmar Contraseña:</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-shield-halved"></i>
+              <input type="password" id="confirm-password" placeholder="••••••••">
+            </div>
+          </div>
+
+          <div class="campo" id="role-group" style="display: none;">
+            <label for="rol">Tipo de Usuario:</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-id-badge"></i>
+              <select id="rol">
+                <option value="alumnos">Alumnos</option>
+                <option value="maestros">Maestr@s</option>
+                <option value="personal">Personal</option>
+                <option value="directivos">Directivos</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-enviar" id="btn-submit">
+            <i class="fa-solid fa-right-to-bracket" id="btn-icon"></i>
+            <span id="btn-text">Ingresar</span>
+          </button>
+          <div class="mensaje-alerta" id="alert-msg"></div>
+        </form>
+
+        <span class="enlace-toggle" onclick="toggleMode()">
+          <i class="fa-solid fa-sparkles"></i> ¿No tienes cuenta? Regístrate aquí
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // MELODÍA RELAJANTE EXCLUSIVA DE LA RUEDITA GIRATORIA
+    // =========================================================================
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let songTimeout = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleDiscMusic() {
+      initAudio();
+      const disc = document.getElementById('disc-ring');
+      const icon = document.getElementById('disc-icon');
+      const notes = document.getElementById('music-notes');
+      const status = document.getElementById('disc-status');
+
+      if (!isMusicPlaying) {
+        isMusicPlaying = true;
+        disc.classList.add('spinning');
+        notes.classList.add('visible');
+        icon.className = 'fa-solid fa-pause';
+        status.innerHTML = '<i class="fa-solid fa-volume-high"></i> Melodía relajante activa';
+        playMelodyLoop();
+      } else {
+        isMusicPlaying = false;
+        disc.classList.remove('spinning');
+        notes.classList.remove('visible');
+        icon.className = 'fa-solid fa-play';
+        status.innerHTML = '<i class="fa-solid fa-compact-disc"></i> Toca la ruedita para poner música';
+        clearTimeout(songTimeout);
+      }
+    }
+
+    // Progresión relajante: Fmaj7 -> Em7 -> Dm7 -> Cmaj7 con arpegios suaves
+    const songNotes = [
+      // Compás 1: Fa mayor suave (F3 - C4 - E4 - A4)
+      { f: 349.23, d: 0.48, b: 87.31 },
+      { f: 523.25, d: 0.48 },
+      { f: 659.25, d: 0.48 },
+      { f: 880.00, d: 0.56 },
+
+      // Compás 2: Mi menor suave (E3 - B3 - D4 - G4)
+      { f: 329.63, d: 0.48, b: 82.41 },
+      { f: 493.88, d: 0.48 },
+      { f: 587.33, d: 0.48 },
+      { f: 783.99, d: 0.56 },
+
+      // Compás 3: Re menor suave (D3 - A3 - C4 - F4)
+      { f: 293.66, d: 0.48, b: 73.42 },
+      { f: 440.00, d: 0.48 },
+      { f: 523.25, d: 0.48 },
+      { f: 698.46, d: 0.56 },
+
+      // Compás 4: Do mayor sereno (C3 - G3 - B3 - E4)
+      { f: 261.63, d: 0.48, b: 65.41 },
+      { f: 392.00, d: 0.48 },
+      { f: 493.88, d: 0.48 },
+      { f: 659.25, d: 0.64 }
+    ];
+
+    function playNote(freq, duration, type = 'sine', volume = 0.05) {
+      if (!freq || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0008, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.03);
+    }
+
+    function playMelodyLoop() {
+      let idx = 0;
+
+      function nextStep() {
+        if (!isMusicPlaying) return;
+        const note = songNotes[idx % songNotes.length];
+
+        playNote(note.f, note.d * 1.15, 'sine', 0.055);
+        playNote(note.f * 0.5, note.d * 1.3, 'triangle', 0.025);
+        if (note.b) {
+          playNote(note.b, note.d * 1.8, 'sine', 0.05);
+        }
+
+        idx++;
+        songTimeout = setTimeout(nextStep, note.d * 1000);
+      }
+
+      nextStep();
+    }
+
+// =========================================================================
+    // CONEXIÓN A SUPABASE PARA REGISTRO DE ACCESOS (LOGIN Y REGISTRO)
+    // =========================================================================
+    const SB_URL = "https://uljvumluaydnfsryhltp.supabase.co/rest/v1";
+    const SB_ANON_KEY = "sb_publishable_T9rdfjwnltjpIsH9ggQXUg_mYYMffwP";
+
+    const sbHeaders = {
+      "apikey": SB_ANON_KEY,
+      "Authorization": `Bearer ${SB_ANON_KEY}`,
+      "Content-Type": "application/json",
+      "Prefer": "return=representation"
+    };
+    
+    async function sbRegistrarAcceso(vista = "login", usuarioLabel = "visitante") {
+      try {
+        const res = await fetch(`${SB_URL}/accesos`, {
+          method: "POST",
+          headers: sbHeaders,
+          body: JSON.stringify({
+            vista: vista,
+            usuario_label: usuarioLabel,
+            navegador: navigator.userAgent.slice(0, 120)
+          })
+        });
+        if (!res.ok) throw new Error(`Supabase POST accesos error ${res.status}`);
+        return await res.json();
+      } catch (error) {
+        console.warn("Error al registrar acceso:", error);
+      }
+    }
+
+    // =========================================================================
+    // LÓGICA DE REGISTRO, LOGIN Y CARGA AUTOMÁTICA DE MENÚ
+    // =========================================================================
+    let isRegister = false;
+
+    const menuInicialCoppeMar = [
+      { id: 1, stock: 10, reserva: 10, categoria: 'snack', nombre: 'SABRITAS ADOBADAS', precio: 22, img: 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400&q=80', contenido: 'Papas fritas delgadas sazonadas con adobo tradicional.', um: 'Bolsa' },
+      { id: 2, stock: 10, reserva: 10, categoria: 'snack', nombre: 'CHICLES TRIDENT SANDÍA', precio: 12, img: 'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?w=400&q=80', contenido: 'Paquete de goma de mascar sin azúcar sabor sandía.', um: 'Paquete' },
+      { id: 3, stock: 10, reserva: 10, categoria: 'snack', nombre: 'DONAS BIMBO ESPOLVOREADAS', precio: 22, img: 'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=400&q=80', contenido: 'Paquete con 4 donas espolvoreadas con azúcar y canela.', um: 'Paquete' },
+      { id: 4, stock: 10, reserva: 10, categoria: 'bebida', nombre: 'COCA-COLA ORIGINAL (600 ML)', precio: 20, img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80', contenido: 'Refresco de cola carbonatado sabor original en botella de 600 ml.', um: 'Botella' },
+      { id: 5, stock: 10, reserva: 10, categoria: 'bebida', nombre: 'AGUA PURIFICADA BONAFONT (600 ML)', precio: 12, img: 'https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=400&q=80', contenido: 'Agua ligera purificada de manantial en botella de 600 ml.', um: 'Botella' },
+      { id: 6, stock: 10, reserva: 10, categoria: 'bebida', nombre: 'BOING DE MANGO (CARTÓN 500 ML)', precio: 18, img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80', contenido: 'Bebida refrescante con pulpa natural de mango en envase Tetrapak.', um: 'Envase' },
+      { id: 7, stock: 10, reserva: 10, categoria: 'comida', nombre: 'SÁNDWICH DE JAMÓN Y QUESO', precio: 25, img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=80', contenido: 'Pan de molde con jamón de pavo, queso manchego, mayonesa y lechuga.', um: 'Pieza' },
+      { id: 8, stock: 10, reserva: 10, categoria: 'comida', nombre: 'SOPA MARUCHAN POLLO (64 G)', precio: 20, img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&q=80', contenido: 'Sopa instantánea de fideos en vaso sabor caldo de pollo.', um: 'Vaso' }
+    ];
+
+    function toggleMode() {
+      isRegister = !isRegister;
+      document.getElementById('form-title').innerText = isRegister ? 'Crear Cuenta' : 'Iniciar Sesión';
+      document.getElementById('form-subtitle').innerText = isRegister ? 'Únete a la cooperativa CoppeMar' : 'Ingresa tus datos para continuar';
+      document.getElementById('btn-text').innerText = isRegister ? 'Registrarse' : 'Ingresar';
+      document.getElementById('btn-icon').className = isRegister ? 'fa-solid fa-user-plus' : 'fa-solid fa-right-to-bracket';
+      
+      document.getElementById('name-group').style.display = isRegister ? 'block' : 'none';
+      document.getElementById('confirm-pass-group').style.display = isRegister ? 'block' : 'none';
+      document.getElementById('role-group').style.display = isRegister ? 'block' : 'none';
+      
+      document.querySelector('.enlace-toggle').innerHTML = isRegister 
+        ? '<i class="fa-solid fa-arrow-left"></i> ¿Ya tienes cuenta? Inicia sesión' 
+        : '<i class="fa-solid fa-sparkles"></i> ¿No tienes cuenta? Regístrate aquí';
+      ocultarMensaje();
+    }
+
+    function mostrarMensaje(texto, esError = true) {
+      const msgDiv = document.getElementById('alert-msg');
+      msgDiv.innerHTML = `<i class="fa-solid ${esError ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i> ${texto}`;
+      msgDiv.className = `mensaje-alerta ${esError ? 'error' : 'exito'}`;
+      msgDiv.style.display = 'block';
+    }
+
+    function ocultarMensaje() {
+      document.getElementById('alert-msg').style.display = 'none';
+    }
+
+    document.getElementById('auth-form').addEventListener('submit', async function(e) {
+      e.preventDefault(); 
+      ocultarMensaje();
+
+      const correo = document.getElementById('correo').value.trim().toLowerCase();
+      const password = document.getElementById('password').value.trim();
+      let usuarios = JSON.parse(localStorage.getItem('usuariosCoppeMar')) || [];
+
+      if (isRegister) {
+        const nombre = document.getElementById('nombre').value.trim();
+        const confirmPassword = document.getElementById('confirm-password').value.trim();
+        const rol = document.getElementById('rol').value;
+
+        if (!nombre || !correo || !password || !confirmPassword) {
+          mostrarMensaje('¡Debes llenar todos los datos para registrarte!');
+          return; 
+        }
+
+        if (password !== confirmPassword) {
+          mostrarMensaje('Las contraseñas no coinciden.');
+          return; 
+        }
+
+        const existeUsuario = usuarios.some(u => u.correo === correo);
+        if (existeUsuario) {
+          mostrarMensaje('Este correo ya está registrado. Inicia sesión.');
+          return; 
+        }
+
+        const nuevoUsuario = { nombre, correo, password, rol };
+        usuarios.push(nuevoUsuario);
+        localStorage.setItem('usuariosCoppeMar', JSON.stringify(usuarios));
+        localStorage.setItem('sessionUser', JSON.stringify(nuevoUsuario));
+
+        if (!localStorage.getItem('productosCoppeMar')) {
+          localStorage.setItem('productosCoppeMar', JSON.stringify(menuInicialCoppeMar));
+        }
+
+        await sbRegistrarAcceso("registro", `${nombre} (${correo}) - ${rol}`);
+
+        mostrarMensaje('¡Registro exitoso! Entrando a la tienda...', false);
+        setTimeout(() => {
+          window.location.href = 'principal.html';
+        }, 900);
+
+      } else {
+        if (!correo || !password) {
+          mostrarMensaje('¡Ingresa tu correo y contraseña antes de entrar!');
+          return; 
+        }
+
+        const usuarioValido = usuarios.find(u => u.correo === correo && u.password === password);
+
+        if (usuarioValido) {
+          localStorage.setItem('sessionUser', JSON.stringify(usuarioValido));
+          await sbRegistrarAcceso("login", `${usuarioValido.nombre} (${usuarioValido.correo})`);
+
+          mostrarMensaje('¡Datos correctos! Accediendo...', false);
+          setTimeout(() => {
+            window.location.href = 'principal.html';
+          }, 900);
+        } else {
+          mostrarMensaje('Correo o contraseña incorrectos.');
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

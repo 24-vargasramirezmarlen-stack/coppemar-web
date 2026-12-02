@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CoppeMar - CETis 42</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    /* FONDO AZUL LUMINOSO */
+    body {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(224, 242, 254, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(14, 165, 233, 0.45) 0%, transparent 50%),
+        radial-gradient(circle at 80% 15%, rgba(125, 211, 252, 0.72) 0%, transparent 42%),
+        linear-gradient(135deg, #bae6fd 0%, #7dd3fc 52%, #38bdf8 100%);
+      background-attachment: fixed;
+      background-color: #7dd3fc;
+      padding: 22px;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      color: #1f2937;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      filter: blur(55px);
+      opacity: 0.42;
+    }
+
+    body::before {
+      width: 340px;
+      height: 340px;
+      background: #0284c7;
+      top: -90px;
+      right: -70px;
+    }
+
+    body::after {
+      width: 360px;
+      height: 360px;
+      background: #1A535C;
+      bottom: -100px;
+      left: -80px;
+    }
+
+    /* ESTILOS CURSIVOS */
+    .cursive-brand,
+    .cursive-title,
+    .tarjeta-producto h3,
+    .panel-box h3,
+    .admin-header-row h2,
+    .seccion-box-admin h3,
+    .modal-content h3 {
+      font-family: 'Brush Script MT', 'Segoe Script', 'Lucida Handwriting', cursive;
+      letter-spacing: 0.5px;
+    }
+
+    /* BARRA SUPERIOR */
+    .top-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(178, 247, 239, 0.95) 100%);
+      border: 3px solid #70C1B3;
+      border-radius: 18px;
+      padding: 14px 22px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin: 0 auto 24px auto;
+      max-width: 1300px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.16);
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      background: linear-gradient(135deg, #ffffff 0%, #e0f7fa 100%);
+      border: 2px solid #70C1B3;
+      color: #1A535C;
+      padding: 8px 20px;
+      border-radius: 14px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(26, 83, 92, 0.1);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-tab {
+      background-color: #ffffff;
+      color: #1A535C;
+      border: 2px solid #A0C4FF;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab .ico {
+      font-size: 15px;
+    }
+
+    .nav-tab:hover,
+    .nav-tab.active {
+      background: linear-gradient(135deg, #70C1B3 0%, #4da899 100%);
+      color: #ffffff;
+      border-color: #1A535C;
+      transform: translateY(-1px);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-top {
+      background-color: #A0C4FF;
+      color: #1A3A5C;
+      border: 2px solid #8093F1;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-top:hover {
+      background-color: #8093F1;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-admin {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: 2px solid #0369a1;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-admin:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-logout {
+      background-color: #e0f2fe;
+      color: #1A535C;
+      border: 2px solid #7dd3fc;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-logout:hover {
+      background-color: #bae6fd;
+    }
+
+    /* SECCIONES */
+    .page-section {
+      display: none;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .page-section.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-panel {
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #70C1B3;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.14);
+      width: 100%;
+    }
+
+    /* BIENVENIDA */
+    .welcome-box {
+      text-align: center;
+      padding: 34px 24px;
+    }
+
+    .welcome-box h1 {
+      color: #1A535C;
+      font-size: 2.7rem;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .welcome-box .lead-cursive {
+      font-family: 'Segoe Script', 'Brush Script MT', cursive;
+      color: #0369a1;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .welcome-box p {
+      color: #4b5563;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      max-width: 720px;
+      margin: 0 auto 22px auto;
+    }
+
+    .info-banner-card {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdfa 55%, #ffffff 100%);
+      border: 2px solid #70C1B3;
+      border-radius: 18px;
+      padding: 22px;
+      margin: 22px auto;
+      max-width: 640px;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.12);
+      text-align: center;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #1A535C;
+      color: #ffffff;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    /* CATÁLOGO */
+    .catalog-layout {
+      display: flex;
+      gap: 22px;
+      width: 100%;
+      align-items: flex-start;
+    }
+
+    .main-catalog {
+      flex: 3;
+      background-color: rgba(255, 255, 255, 0.96);
+      border: 3px solid #70C1B3;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12);
+    }
+
+    .catalog-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .catalog-top-bar h2 {
+      color: #1A535C;
+      font-size: 1.85rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px;
+      border: 2px solid #A0C4FF;
+      border-radius: 12px;
+      outline: none;
+      margin-bottom: 18px;
+      font-size: 14px;
+      background-color: #f8fcff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .grid-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 18px;
+    }
+
+    .tarjeta-producto {
+      border: 2px solid #B2F7EF;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f4fdfb 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(26, 83, 92, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tarjeta-producto:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(2, 132, 199, 0.15);
+      border-color: #70C1B3;
+    }
+
+    .stock-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1A535C;
+      background: #B2F7EF;
+      border: 1px solid #70C1B3;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .cat-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      padding: 3px 7px;
+      border-radius: 8px;
+      text-transform: uppercase;
+    }
+
+    .tarjeta-producto img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 24px;
+      margin-bottom: 10px;
+      border: 1px solid #e0f7fa;
+    }
+
+    .tarjeta-producto h3 {
+      font-size: 1.45rem;
+      color: #1A535C;
+      margin-bottom: 4px;
+      line-height: 1.15;
+    }
+
+    .precio {
+      color: #0284c7;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .acciones-tarjeta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn-card {
+      border: 1px solid #70C1B3;
+      padding: 7px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-card:hover:not(:disabled) {
+      filter: brightness(0.97);
+      transform: translateY(-1px);
+    }
+
+    .btn-card:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-consultar { background-color: #E0F7FA; color: #006064; border-color: #80DEEA; }
+    .btn-agregar { background-color: #CAFFBF; color: #1E5128; border-color: #70C1B3; }
+    .btn-favoritos { background-color: #A0C4FF; color: #1A3A5C; border-color: #8093F1; }
+
+    /* PANEL LATERAL */
+    .side-panel {
+      flex: 1.15;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel-box {
+      background-color: rgba(255, 255, 255, 0.96);
+      border: 3px solid #70C1B3;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12);
+    }
+
+    .panel-box h3 {
+      color: #1A535C;
+      border-bottom: 2px solid #B2F7EF;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .lista-categorias {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lista-categorias button {
+      width: 100%;
+      background-color: #f8fcff;
+      border: 1.5px solid #e0f2fe;
+      text-align: left;
+      padding: 9px 13px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f2937;
+      cursor: pointer;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .lista-categorias button:hover {
+      background-color: #B2F7EF;
+      border-color: #70C1B3;
+      color: #1A535C;
+      transform: translateX(3px);
+    }
+
+    .detalle-img {
+      width: 135px;
+      height: 135px;
+      object-fit: contain;
+      margin: 0 auto 12px auto;
+      display: block;
+      border-radius: 12px;
+      background-color: #ffffff;
+      padding: 6px;
+      border: 2px solid #B2F7EF;
+    }
+
+    .detalle-info p {
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    .precio-destacado {
+      color: #1A535C;
+      font-size: 14px;
+      font-weight: 800;
+      background: #B2F7EF;
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .btn-volver {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      background-color: #E0F7FA;
+      border: 2px solid #70C1B3;
+      color: #1A535C;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      margin-top: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-volver:hover {
+      background-color: #70C1B3;
+      color: #ffffff;
+    }
+
+    /* MODALES */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      padding: 26px;
+      border-radius: 18px;
+      width: 90%;
+      max-width: 430px;
+      border: 3px solid #70C1B3;
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-content h3 {
+      font-size: 1.75rem;
+      color: #1A535C;
+      margin-bottom: 14px;
+    }
+
+    .item-modal {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 14px;
+      text-align: left;
+      gap: 8px;
+    }
+
+    .btn-eliminar {
+      background: #FFADAD;
+      color: #78281F;
+      border: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .form-tarjeta {
+      background: #E0F7FA;
+      border: 1.5px solid #70C1B3;
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .form-tarjeta input {
+      width: 100%;
+      padding: 7px 10px;
+      margin-top: 4px;
+      margin-bottom: 9px;
+      border: 1.5px solid #A0C4FF;
+      border-radius: 7px;
+      outline: none;
+      font-size: 12px;
+      background: #ffffff;
+    }
+
+    /* ADMIN */
+    .input-mini-stock {
+      width: 54px;
+      padding: 5px;
+      text-align: center;
+      border: 1.5px solid #70C1B3;
+      border-radius: 7px;
+      font-weight: 700;
+    }
+
+    .btn-save-reserva {
+      background-color: #A0C4FF;
+      color: #1A3A5C;
+      border: none;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .btn-traspaso {
+      background-color: #CAFFBF;
+      color: #1E5128;
+      border: none;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .btn-del-prod {
+      background-color: #FFADAD;
+      color: #78281F;
+      border: none;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .admin-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .admin-header-row h2 {
+      color: #1A535C;
+      font-size: 1.95rem;
+      font-weight: 700;
+    }
+
+    .btn-cerrar-admin {
+      background-color: #FFADAD;
+      color: #78281F;
+      border: 1px solid #f28b82;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .resumen-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .card-totales {
+      background: linear-gradient(135deg, #E0F7FA 0%, #f0f9ff 100%);
+      border: 2px solid #70C1B3;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+    }
+
+    .card-totales h4 {
+      color: #1A535C;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .card-totales .monto {
+      color: #0369a1;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .seccion-box-admin {
+      border: 2px solid #70C1B3;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 25px;
+      background-color: #ffffff;
+      overflow-x: auto;
+    }
+
+    .seccion-box-admin h3 {
+      color: #1A535C;
+      font-size: 1.55rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dias-semana-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .card-dia {
+      border: 1.5px solid #70C1B3;
+      border-radius: 10px;
+      padding: 12px;
+      background-color: #FAFDFC;
+      font-size: 12px;
+    }
+
+    .card-dia h5 {
+      text-align: center;
+      color: #1A535C;
+      font-size: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #E0F7FA;
+      padding-bottom: 4px;
+    }
+
+    .tabla-custom {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .tabla-custom th {
+      background-color: #1A535C;
+      color: #ffffff;
+      padding: 11px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .tabla-custom td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #E0F7FA;
+      color: #333;
+    }
+
+    .form-nuevo-prod {
+      border: 2px dashed #70C1B3;
+      border-radius: 14px;
+      padding: 16px;
+      background-color: #F4FBF9;
+      margin-top: 16px;
+    }
+
+    .grid-inputs-prod {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .grid-inputs-prod input,
+    .grid-inputs-prod select {
+      padding: 9px 12px;
+      border: 1.5px solid #A0C4FF;
+      border-radius: 9px;
+      font-size: 12px;
+      outline: none;
+      width: 100%;
+      background: #ffffff;
+    }
+
+    .btn-guardar-nuevo {
+      width: 100%;
+      background: linear-gradient(135deg, #8093F1 0%, #6366f1 100%);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+      transition: filter 0.2s ease;
+    }
+
+    .btn-guardar-nuevo:hover {
+      filter: brightness(1.05);
+    }
+
+    @media (max-width: 860px) {
+      .catalog-layout {
+        flex-direction: column;
+      }
+      .welcome-box h1 {
+        font-size: 2.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- BARRA SUPERIOR -->
+  <div class="top-header">
+    <div class="brand-logo cursive-brand">✨ CoppeMar ✨</div>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="mostrarSeccion('inicio', event)"><span class="ico">🏡</span> Inicio</button>
+      <button class="nav-tab" onclick="mostrarSeccion('productos', event)"><span class="ico">🛍️</span> Productos</button>
+      <button class="nav-tab" onclick="mostrarSeccion('nosotros', event)"><span class="ico">🎓</span> Nosotros</button>
+      <button class="nav-tab" onclick="mostrarSeccion('contacto', event)"><span class="ico">✉️</span> Contacto</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-top" onclick="abrirMetodoPago()">💳 Pago</button>
+      <button class="btn-top" onclick="abrirFavoritos()">💖 (<span id="fav-count">0</span>)</button>
+      <button class="btn-top" onclick="abrirCarrito()">🧺 (<span id="cart-count">0</span>)</button>
+      <button class="btn-admin" onclick="pedirClaveAdmin()">🛡️ Admin</button>
+      <button class="btn-logout" onclick="cerrarSesion()">🚪 Salir</button>
+    </div>
+  </div>
+
+  <!-- PÁGINA DE INICIO -->
+  <div class="page-section active" id="sec-inicio">
+    <div class="card-panel welcome-box">
+      <div class="lead-cursive">Cooperativa Escolar • CETis 42</div>
+      <h1>🍓 ¡Bienvenidos a CoppeMar! 🍓</h1>
+      <p>Tu espacio favorito dentro del plantel para consultar precios, armar tu canasta de compras, guardar tus antojos en favoritos y agilizar tu pedido con orden.</p>
+
+      <div class="info-banner-card">
+        <div class="info-pill">
+          <span>🏫</span> Entregas solo en CoppeMar CETis 42
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <span id="estado-cooperativa" style="font-size: 16px; font-weight: 800; padding: 6px 16px; border-radius: 20px; display: inline-block;">Calculando estado...</span>
+        </div>
+
+        <p style="color: #1A535C; font-size: 14px; font-weight: 700; margin-bottom: 5px;">
+          🕒 Horario de Atención: <strong>1:40 PM – 8:10 PM</strong>
+        </p>
+        <p style="color: #4b5563; font-size: 13px; margin-bottom: 0;">
+          📋 Al realizar tu compra, se te asignará de forma intercalada la <strong>Fila 1</strong> o la <strong>Fila 2</strong> para recoger tu pedido.
+        </p>
+      </div>
+
+      <button class="btn-top" style="font-size:15px; padding:12px 26px; margin-top:10px;" onclick="mostrarSeccion('productos')">
+        <span>🛒</span> Explorar Catálogo de Productos
+      </button>
+    </div>
+  </div>
+
+  <!-- PRODUCTOS -->
+  <div class="page-section" id="sec-productos">
+    <div class="catalog-layout">
+      <div class="main-catalog">
+        <div class="catalog-top-bar">
+          <h2 class="cursive-title">🍽️ Catálogo CoppeMar</h2>
+          <span style="font-size: 12px; font-weight: 700; color: #1A535C; background: #e0f7fa; padding: 5px 12px; border-radius: 20px; border: 1px solid #70C1B3;">
+            ✨ Frescura y rapidez escolar
+          </span>
+        </div>
+
+        <input type="text" class="search-input" id="buscador" placeholder="🔎 Buscar por nombre de producto (ej. Sándwich, Galletas, Frappe)..." onkeyup="buscarProducto()">
+        <div class="grid-productos" id="productos-container"></div>
+      </div>
+
+      <div class="side-panel">
+        <div class="panel-box">
+          <h3>🏷️ Categorías</h3>
+          <div class="lista-categorias">
+            <button onclick="filtrar('snack')"><span>🍿</span> Snacks & Antojos</button>
+            <button onclick="filtrar('bebida')"><span>🥤</span> Bebidas Frías</button>
+            <button onclick="filtrar('comida')"><span>🥪</span> Comida del Día</button>
+            <button onclick="filtrar('todos')"><span>🌟</span> Ver Todos</button>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>📌 Detalles del Producto</h3>
+          <div id="detalle-container">
+            <p style="text-align:center; color:#6b7280; font-size:13px;">Selecciona un producto o pulsa <strong>Consultar</strong> para ver sus detalles.</p>
+          </div>
+
+          <label style="display:flex; align-items:center; gap:8px; margin-top:15px; font-size:13px; font-weight:700; color:#1A535C; cursor:pointer;">
+            <input type="checkbox" onclick="abrirMetodoPago()"> 💳 Ir a Método de Pago
+          </label>
+
+          <button class="btn-volver" onclick="reiniciarPagina()">🔄 Reiniciar Vista</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOSOTROS -->
+  <div class="page-section" id="sec-nosotros">
+    <div class="card-panel">
+      <h2 class="cursive-title" style="color:#1A535C; margin-bottom:14px; text-align:center; font-size:2.1rem;">🏫 Sobre CoppeMar • CETis 42</h2>
+      <p style="color:#374151; line-height:1.7; margin-bottom:14px; text-align:center; max-width:780px; margin-left:auto; margin-right:auto;">
+        CoppeMar es una plataforma escolar pensada para hacer más ágil, ordenada y amigable la atención de la cooperativa en el plantel CETis 42, acercando a estudiantes y docentes sus alimentos y bebidas favoritas.
+      </p>
+      <div style="background:#f0fdfa; border:2px solid #70C1B3; border-radius:14px; padding:16px; max-width:720px; margin:0 auto; text-align:center;">
+        <p style="color:#1A535C; line-height:1.6; margin:0;">
+          <strong>🌱 Misión:</strong> Brindar productos frescos, limpios y accesibles, impulsando el orden y la practicidad en el día a día escolar.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACTO -->
+  <div class="page-section" id="sec-contacto">
+    <div class="card-panel">
+      <h2 class="cursive-title" style="color:#1A535C; margin-bottom:16px; text-align:center; font-size:2.1rem;">✉️ Buzón y Contacto</h2>
+      <div style="max-width:520px; margin:0 auto;">
+        <input type="text" id="contacto-nombre" placeholder="👤 Tu Nombre Completo" style="width:100%; padding:10px 12px; margin-bottom:12px; border:2px solid #70C1B3; border-radius:10px; outline:none;">
+        <input type="email" id="contacto-email" placeholder="📧 Correo Electrónico Institucional" style="width:100%; padding:10px 12px; margin-bottom:12px; border:2px solid #70C1B3; border-radius:10px; outline:none;">
+        <textarea id="contacto-mensaje" rows="4" placeholder="💬 Escribe tu duda, petición o sugerencia para la cooperativa..." style="width:100%; padding:10px 12px; margin-bottom:14px; border:2px solid #70C1B3; border-radius:10px; outline:none;"></textarea>
+        <button class="btn-top" style="width:100%; justify-content:center; padding:11px;" onclick="enviarMensajeContacto()">📨 Enviar Mensaje</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL DE ADMINISTRACIÓN -->
+  <div class="page-section" id="panel-admin">
+    <div class="card-panel">
+      <div class="admin-header-row">
+        <h2>🛡️ Control Financiero y de Inventario</h2>
+        <button class="btn-cerrar-admin" onclick="location.reload()">✖ Cerrar Panel</button>
+      </div>
+
+      <div class="resumen-cards-grid">
+        <div class="card-totales">
+          <h4>💵 Total Ganado Hoy</h4>
+          <div class="monto" id="total-hoy">$0.00 MXN</div>
+        </div>
+        <div class="card-totales">
+          <h4>📈 Suma Total en la Semana (Lun–Vie)</h4>
+          <div class="monto" id="total-semana-completa">$0.00 MXN</div>
+        </div>
+      </div>
+
+      <!-- Registro Diario de la Semana -->
+      <div class="seccion-box-admin">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+          <h3 style="margin: 0;">🗓️ Registro Diario de la Semana (Lunes a Viernes)</h3>
+          <button class="btn-eliminar" style="padding: 8px 12px; font-weight: 700;" onclick="limpiarHistorialVentas()">🧹 Reiniciar Semana / Borrar Ventas</button>
+        </div>
+
+        <div class="dias-semana-grid">
+          <div class="card-dia">
+            <h5>Lunes</h5>
+            <p><strong>Ganancia:</strong> <span id="ganancia-lunes">$0.00</span></p>
+            <p><strong>Productos:</strong></p>
+            <div id="prods-lunes" style="color:#666;">Sin ventas esta semana</div>
+          </div>
+          <div class="card-dia">
+            <h5>Martes</h5>
+            <p><strong>Ganancia:</strong> <span id="ganancia-martes">$0.00</span></p>
+            <p><strong>Productos:</strong></p>
+            <div id="prods-martes" style="color:#666;">Sin ventas esta semana</div>
+          </div>
+          <div class="card-dia">
+            <h5>Miércoles</h5>
+            <p><strong>Ganancia:</strong> <span id="ganancia-miercoles">$0.00</span></p>
+            <p><strong>Productos:</strong></p>
+            <div id="prods-miercoles" style="color:#666;">Sin ventas esta semana</div>
+          </div>
+          <div class="card-dia">
+            <h5>Jueves</h5>
+            <p><strong>Ganancia:</strong> <span id="ganancia-jueves">$0.00</span></p>
+            <p><strong>Productos:</strong></p>
+            <div id="prods-jueves" style="color:#666;">Sin ventas esta semana</div>
+          </div>
+          <div class="card-dia">
+            <h5>Viernes</h5>
+            <p><strong>Ganancia:</strong> <span id="ganancia-viernes">$0.00</span></p>
+            <p><strong>Productos:</strong></p>
+            <div id="prods-viernes" style="color:#666;">Sin ventas esta semana</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="seccion-box-admin">
+        <h3>📩 Buzón de Mensajes y Sugerencias</h3>
+        <table class="tabla-custom">
+          <thead>
+            <tr>
+              <th>Fecha / Hora</th>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Mensaje</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-mensajes-body"></tbody>
+        </table>
+      </div>
+
+      <div class="seccion-box-admin">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+          <h3 style="margin: 0;">📦 Inventario: Mostrador vs. Almacén</h3>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-save-reserva" onclick="exportarCatalogoJSON()">💾 Exportar catálogo (USB)</button>
+            <label class="btn-traspaso" style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+              📂 Importar catálogo
+              <input type="file" accept=".json" onchange="importarCatalogoJSON(event)" style="display: none;">
+            </label>
+          </div>
+        </div>
+        <p style="font-size: 12px; color: #4b5563; margin-bottom: 12px;">
+          💡 Conectado a Supabase (tabla <code>productos</code>) con respaldo en memoria y exportación/importación JSON.
+        </p>
+
+        <table class="tabla-custom">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>En Venta</th>
+              <th>En Almacén</th>
+              <th>Modificar Almacén</th>
+              <th>Pasar a Venta</th>
+              <th>Eliminar</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-gestion-inventario"></tbody>
+        </table>
+
+        <h4 style="color:#1A535C; margin-top: 24px; font-size: 15px;">➕ Agregar Nuevo Producto</h4>
+        <div class="form-nuevo-prod">
+          <div class="grid-inputs-prod">
+            <input type="text" id="nuevo-nombre" placeholder="🏷️ Nombre del Producto">
+            <input type="number" id="nuevo-precio" placeholder="💲 Precio ($)">
+            <input type="number" id="nuevo-stock-venta" placeholder="🛒 Stock en Venta">
+            <input type="number" id="nuevo-stock-reserva" placeholder="🏬 Stock en Almacén">
+            <select id="nueva-categoria">
+              <option value="snack">🍿 Snack</option>
+              <option value="bebida">🥤 Bebida</option>
+              <option value="comida">🥪 Comida</option>
+            </select>
+            <input type="text" id="nueva-img" placeholder="🖼️ URL de Imagen (Opcional)">
+            <input type="text" id="nuevo-contenido" placeholder="📝 Descripción o Contenido">
+            <input type="text" id="nuevo-um" placeholder="📏 Unidad (Ej. Pieza, Bolsa)">
+          </div>
+          <button class="btn-guardar-nuevo" onclick="agregarNuevoProducto()">💾 Guardar Producto en Inventario</button>
+        </div>
+      </div>
+
+      <div class="seccion-box-admin">
+        <h3>🧾 Historial Detallado de Compras</h3>
+        <table class="tabla-custom">
+          <thead>
+            <tr>
+              <th>Día / Fecha</th>
+              <th>Hora</th>
+              <th>Cant. / Producto</th>
+              <th>Método Pago</th>
+              <th>Costo Total</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-ventas-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CARRITO -->
+  <div class="modal" id="modal-carrito">
+    <div class="modal-content">
+      <h3>🧺 Tu Canasta de Compras</h3>
+      <div id="lista-carrito" style="max-height: 210px; overflow-y: auto;"></div>
+      <br>
+      <h4 style="text-align:right; color:#1A535C;">Total: $<span id="total-carrito">0.00</span></h4>
+      <br>
+      <button class="btn-top" style="width:100%; justify-content:center;" onclick="abrirMetodoPago()">💳 Continuar al Pago</button>
+      <button class="btn-volver" style="margin-top:8px;" onclick="cerrarModal('modal-carrito')">✖ Cerrar</button>
+    </div>
+  </div>
+
+  <!-- MODAL FAVORITOS -->
+  <div class="modal" id="modal-favoritos">
+    <div class="modal-content">
+      <h3>💖 Tus Favoritos</h3>
+      <div id="lista-favoritos" style="max-height: 210px; overflow-y: auto;"></div>
+      <br>
+      <button class="btn-volver" onclick="cerrarModal('modal-favoritos')">✖ Cerrar</button>
+    </div>
+  </div>
+
+  <!-- MODAL MÉTODO DE PAGO -->
+  <div class="modal" id="modal-pago">
+    <div class="modal-content">
+      <h3>💳 Método de Pago</h3>
+      <p><strong>Total a Pagar:</strong> $<span id="total-pago">0.00</span> MXN</p>
+      <br>
+
+      <label style="display:block; margin-bottom:8px; font-weight:700; text-align:left; cursor:pointer;">
+        <input type="radio" name="pago" value="Efectivo en Cooperativa" checked onclick="mostrarCamposTarjeta(false)"> 💵 Efectivo en Cooperativa
+      </label>
+
+      <label style="display:block; margin-bottom:8px; font-weight:700; text-align:left; cursor:pointer;">
+        <input type="radio" name="pago" value="Tarjeta Escolar / Saldo" onclick="mostrarCamposTarjeta(true)"> 💳 Tarjeta Escolar / Saldo
+      </label>
+
+      <div class="form-tarjeta" id="box-tarjeta" style="display:none;">
+        <label style="font-size:11px; font-weight:700; color:#1A535C;">Número de Tarjeta:</label>
+        <input type="text" id="tarjeta-num" maxlength="16" placeholder="Ej. 1234 5678 9012 3456">
+
+        <label style="font-size:11px; font-weight:700; color:#1A535C;">Nombre del Titular:</label>
+        <input type="text" id="tarjeta-nom" placeholder="Nombre completo">
+
+        <div style="display:flex; gap:10px;">
+          <div style="flex:1;">
+            <label style="font-size:11px; font-weight:700; color:#1A535C;">Expiración:</label>
+            <input type="text" id="tarjeta-exp" placeholder="MM/AA" maxlength="5">
+          </div>
+          <div style="flex:1;">
+            <label style="font-size:11px; font-weight:700; color:#1A535C;">CVV:</label>
+            <input type="password" id="tarjeta-nip" placeholder="123" maxlength="4">
+          </div>
+        </div>
+      </div>
+      <br>
+      <button class="btn-top" style="width:100%; justify-content:center;" onclick="confirmarPago()">✔ Confirmar y Pagar</button>
+      <button class="btn-volver" style="margin-top:8px;" onclick="cerrarModal('modal-pago')">✖ Cancelar</button>
+    </div>
+  </div>
+
+  <!-- MODAL CLAVE ADMIN -->
+  <div class="modal" id="modal-clave-admin">
+    <div class="modal-content">
+      <h3>🛡️ Acceso Administración</h3>
+      <p style="font-size:13px; color:#4b5563; margin-bottom:12px;">Ingresa la contraseña de control:</p>
+      <input type="password" id="pass-admin" placeholder="••••" style="width:100%; padding:9px; text-align:center; border:2px solid #70C1B3; border-radius:8px; outline:none; margin-bottom:12px;">
+      <button class="btn-top" style="width:100%; justify-content:center;" onclick="validarClaveAdmin()">🔓 Entrar</button>
+      <button class="btn-volver" style="margin-top:8px;" onclick="cerrarModal('modal-clave-admin')">✖ Cancelar</button>
+    </div>
+  </div>
+
+<script>
+
+// ==========================================
+    // CONFIGURACIÓN SUPABASE (REST / POSTGREST)
+    // ==========================================
+    const SB_URL = "https://uljvumluaydnfsryhltp.supabase.co/rest/v1";
+    const SB_KEY = "sb_publishable_T9rdfjwnltjpIsH9ggQXUg_mYYMffwP";
+
+    const sbHeaders = {
+      "apikey": SB_KEY,
+      "Authorization": `Bearer ${SB_KEY}`,
+      "Content-Type": "application/json",
+      "Prefer": "return=representation"
+    };
+
+    async function sbObtenerProductos() {
+      const res = await fetch(`${SB_URL}/productos?select=*&order=id.asc`, {
+        headers: sbHeaders
+      });
+      if (!res.ok) throw new Error(`Supabase GET error ${res.status}`);
+      return await res.json();
+    }
+
+    async function sbCrearProducto(producto) {
+      const res = await fetch(`${SB_URL}/productos`, {
+        method: "POST",
+        headers: sbHeaders,
+        body: JSON.stringify(producto)
+      });
+      if (!res.ok) throw new Error(`Supabase POST error ${res.status}`);
+      return await res.json();
+    }
+
+    async function sbActualizarProducto(id, cambios) {
+      const res = await fetch(`${SB_URL}/productos?id=eq.${id}`, {
+        method: "PATCH",
+        headers: sbHeaders,
+        body: JSON.stringify(cambios)
+      });
+      if (!res.ok) throw new Error(`Supabase PATCH error ${res.status}`);
+      return await res.json();
+    }
+
+    async function sbEliminarProducto(id) {
+      const res = await fetch(`${SB_URL}/productos?id=eq.${id}`, {
+        method: "DELETE",
+        headers: sbHeaders
+      });
+      if (!res.ok) throw new Error(`Supabase DELETE error ${res.status}`);
+      return true;
+    }
+
+    // ==========================================
+    // CATÁLOGO INICIAL Y ESTADO LOCAL
+    // ==========================================
+    let productosIniciales = [
+      { id: 1, stock: 18, reserva: 12, categoria: 'comida', nombre: 'TORTA DE MILANESA DE POLLO', precio: 30, img: 'https://cdn7.kiwilimon.com/recetaimagen/36674/45692.jpg', contenido: 'Torta de milanesa de pollo empanizada con lechuga, jitomate y aderezo.', um: 'Pieza' },
+      { id: 2, stock: 20, reserva: 12, categoria: 'comida', nombre: 'HOT DOG SENCILLO', precio: 25, img: 'https://www.pecosbill.com.gt/wp-content/uploads/2021/08/hotdog-clasico.jpg', contenido: 'Hot dog clásico con salchicha, jitomate, cebolla, mostaza y catsup.', um: 'Pieza' },
+      { id: 3, stock: 28, reserva: 15, categoria: 'comida', nombre: 'HAMBURGUESA CLÁSICA CON QUESO', precio: 35, img: 'https://tse3.mm.bing.net/th/id/OIP.HmDsUbgIKhagh_DcNcM2FwHaE7?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Hamburguesa con carne, queso amarillo, lechuga, jitomate y aderezo.', um: 'Pieza' },
+      { id: 4, stock: 12, reserva: 10, categoria: 'comida', nombre: 'TACOS DORADOS DE POLLO (ORDEN DE 3)', precio: 35, img: 'https://cdn.kiwilimon.com/recetaimagen/32600/37729.jpg', contenido: 'Orden de 3 tacos dorados de pollo con lechuga, crema, queso y salsa.', um: 'Orden' },
+      { id: 5, stock: 28, reserva: 15, categoria: 'comida', nombre: 'SÁNDWICH DE JAMÓN Y QUESO', precio: 30, img: 'https://hips.hearstapps.com/hmg-prod/images/panini-sandwiches-royalty-free-image-1588773746.jpg?resize=2048:*', contenido: 'Sándwich tostado de jamón y queso con pan de caja.', um: 'Pieza' },
+      { id: 6, stock: 15, reserva: 10, categoria: 'comida', nombre: 'SINCRONIZADA DE JAMÓN Y QUESO (2 PIEZAS)', precio: 25, img: 'https://blog.amigofoods.com/wp-content/uploads/2022/06/sincronizadas-1024x683.jpg', contenido: '2 piezas de sincronizada con tortillas de harina, jamón y queso.', um: 'Orden' },
+      { id: 7, stock: 10, reserva: 8, categoria: 'comida', nombre: 'MOLLETES SENCILLOS DE QUESO (2 PIEZAS)', precio: 30, img: 'https://tvpacifico.mx/recetas/intranet/images/recipes/324-343.jpg', contenido: '2 piezas de pan bolillo con frijoles y queso gratinado.', um: 'Orden' },
+      { id: 8, stock: 10, reserva: 8, categoria: 'comida', nombre: 'GORDITA DE CHICHARRÓN PRENSADO', precio: 25, img: 'https://www.launion.com.mx/media/k2/items/cache/19b39d1c95280c9dfb15431f78429dc8_XL.jpg', contenido: 'Gordita de maíz rellena de chicharrón prensado con salsa, cilantro y cebolla.', um: 'Pieza' },
+      { id: 9, stock: 18, reserva: 12, categoria: 'comida', nombre: 'CHAPATA DE JAMÓN Y QUESO MANCHEGO', precio: 32, img: 'https://as2.ftcdn.net/v2/jpg/04/32/85/13/1000_F_432851390_zzFpSjnti4y1KHU2GosD9KnWywc1cHTS.jpg', contenido: 'Chapata crujiente con jamón, queso manchego, jitomate, lechuga y aderezo.', um: 'Pieza' },
+      { id: 10, stock: 16, reserva: 10, categoria: 'comida', nombre: 'CHAPATA DE POLLO A LA PLANCHA', precio: 35, img: 'https://www.gastronosfera.com/sites/default/files/inline-images/Chapata_pollo.jpg', contenido: 'Chapata calientita con pechuga de pollo a la plancha, queso, lechuga y aderezo.', um: 'Pieza' },
+      { id: 11, stock: 15, reserva: 10, categoria: 'comida', nombre: 'CHAPATA DE PIERNA ADOBADA', precio: 35, img: 'https://tse2.mm.bing.net/th/id/OIP.STjW7YEHT8ZSK45CVnqLOgHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Chapata con pierna adobada, cebolla, jitomate y toque de salsa.', um: 'Pieza' },
+      { id: 12, stock: 20, reserva: 12, categoria: 'comida', nombre: 'TORTA DE JAMÓN', precio: 22, img: 'https://dongallonc.com/wp-content/uploads/2023/12/uxrtmi6xw_720x0__15384908935986788743.jpg', contenido: 'Torta de pan telera con jamón, queso, jitomate, cebolla y mayonesa.', um: 'Pieza' },
+      { id: 13, stock: 18, reserva: 10, categoria: 'comida', nombre: 'TORTA DE SALCHICHA', precio: 22, img: 'https://i.pinimg.com/736x/d9/6c/1a/d96c1ab40e0f93c61e4ada004a811915.jpg', contenido: 'Torta clásica con salchicha, queso, jitomate, cebolla y aderezo.', um: 'Pieza' },
+      { id: 14, stock: 15, reserva: 10, categoria: 'comida', nombre: 'TORTA CUBANA', precio: 38, img: 'https://tse2.mm.bing.net/th/id/OIP.M1cP0vvP-TlPImacCXWpYAHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Torta completa con jamón, queso, salchicha, milanesa y verdura.', um: 'Pieza' },
+      { id: 15, stock: 25, reserva: 15, categoria: 'comida', nombre: 'TACOS DE SUADERO', precio: 25, img: 'https://tacoguy.com.au/wp-content/uploads/2021/05/SuaderoTacos-main-e1620804994396.jpg', contenido: 'Orden de (3) tacos de suadero suave con cebolla, cilantro y salsa.', um: 'Orden' },
+      { id: 16, stock: 25, reserva: 15, categoria: 'comida', nombre: 'TACOS DE CHORIZO', precio: 22, img: 'https://tse2.mm.bing.net/th/id/OIP.3ALnqOb1fc5F6hhBoGgyUAHaE6?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Orden de (3) tacos de chorizo asado con cebolla, cilantro y salsa.', um: 'Orden' },
+      { id: 17, stock: 20, reserva: 12, categoria: 'comida', nombre: 'ENCHILADAS VERDES', precio: 32, img: 'https://th.bing.com/th/id/R.c691168674a6048046cc0d642526c2aa?rik=aYadiArXAc0Kzw&pid=ImgRaw&r=0', contenido: 'Orden de (3) enchiladas rellenas bañadas en salsa verde con crema, queso y cebolla.', um: 'Orden' },
+      { id: 18, stock: 20, reserva: 12, categoria: 'comida', nombre: 'CHILAQUILES CON POLLO', precio: 35, img: 'https://th.bing.com/th/id/R.d40e3641f201cf759d97cb61ad08c9bc?rik=aMczQzcojnEzcQ&pid=ImgRaw&r=0', contenido: 'Totopos crujientes en salsa con pollo deshebrado, crema, queso y cebolla.', um: 'Orden' },
+      { id: 19, stock: 24, reserva: 15, categoria: 'comida', nombre: 'TAMAL VERDE', precio: 18, img: 'https://notus.com.mx/wp-content/uploads/2018/12/tamales-Personalizado.jpg', contenido: 'Tamal de masa de maíz en salsa verde con pollo o carne, envuelto en hoja de maíz.', um: 'Pieza' },
+      { id: 20, stock: 24, reserva: 15, categoria: 'comida', nombre: 'TAMAL ROJO', precio: 18, img: 'https://th.bing.com/th/id/R.f75a9a99d04a2f15e1b90deabcce601f?rik=UyyBEOS5AydxfA&pid=ImgRaw&r=0', contenido: 'Tamal de masa de maíz en salsa roja con pollo o carne, envuelto en hoja de maíz.', um: 'Pieza' },
+      { id: 21, stock: 14, reserva: 10, categoria: 'galleta', nombre: 'GALLETAS', precio: 15, img: 'https://media.airedesantafe.com.ar/p/576948398f020bb94cc77340beecdfee/adjuntos/268/imagenes/003/783/0003783762/1200x0/smart/imagepng.png', contenido: 'Galletas dulces con chispas de chocolate.', um: 'Paquete' },
+      { id: 22, stock: 21, reserva: 15, categoria: 'snack', nombre: 'PAPAS', precio: 22, img: 'https://th.bing.com/th/id/R.6623bc46db7eef2390e1162b6ae5fe21?rik=Eb%2fPWVdeTG6NQg&pid=ImgRaw&r=0', contenido: 'Papas crujientes sabor original con sal, sin chile.', um: 'Bolsa' },
+      { id: 23, stock: 30, reserva: 15, categoria: 'bebida', nombre: 'FRAPPE', precio: 35, img: 'https://tse4.mm.bing.net/th/id/OIP.HdnUgbB1HSTLb9w22DyUVQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Bebida fría tipo frappé con crema y chocolate.', um: 'Vaso' },
+      { id: 24, stock: 20, reserva: 12, categoria: 'snack', nombre: 'CHIPS FUEGO', precio: 26, img: 'https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00075752800188L.jpg', contenido: 'Papas crujientes sabor chile y limón picante.', um: 'Bolsa' },
+      { id: 25, stock: 20, reserva: 12, categoria: 'snack', nombre: 'CHIPS SAL DE MAR', precio: 26, img: 'https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00750100026404L.jpg', contenido: 'Papas crujientes sabor sal de mar, sin chile.', um: 'Bolsa' },
+      { id: 26, stock: 25, reserva: 15, categoria: 'snack', nombre: 'CHIPS JALAPEÑO', precio: 26, img: 'https://www.aycaramba.co.nz/cdn/shop/products/chipsjalapeno51g_1024x1024.jpg?v=1640168555', contenido: 'Papas crujientes sabor chile jalapeño.', um: 'Bolsa' },
+      { id: 27, stock: 15, reserva: 10, categoria: 'snack', nombre: 'SABRITAS ADOBADAS', precio: 26, img: 'https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00750101110146L.jpg', contenido: 'Papas crujientes sabor adobo sazonado.', um: 'Bolsa' },
+      { id: 28, stock: 25, reserva: 15, categoria: 'snack', nombre: 'RUFLES QUESO', precio: 26, img: 'https://superdtodo.com/assets/uploads/714700b7e8edd6252c8ed4b46ef9774c.png', contenido: 'Papas crujientes onduladas sabor queso.', um: 'Bolsa' },
+      { id: 29, stock: 20, reserva: 12, categoria: 'snack', nombre: 'DORITOS NACHO', precio: 26, img: 'https://th.bing.com/th/id/R.4c0aaee665f2177a2adf511f3c261516?rik=T4Fn4pN%2fVqlLnQ&pid=ImgRaw&r=0', contenido: 'Totopos crujientes sabor queso nacho.', um: 'Bolsa' },
+      { id: 30, stock: 18, reserva: 10, categoria: 'snack', nombre: 'DORITOS FLAMIN\' HOT', precio: 26, img: 'https://th.bing.com/th/id/R.de94c638b8a0037f4e752ca4fc69f8ad?rik=0fGZJ8TKTeh6XA&pid=ImgRaw&r=0', contenido: 'Totopos crujientes con chile y limón picante.', um: 'Bolsa' },
+      { id: 31, stock: 25, reserva: 15, categoria: 'snack', nombre: 'TAKIS FUEGO', precio: 26, img: 'https://tse3.mm.bing.net/th/id/OIP.ZiIj9uWsWJSVuMGNlK0PqAHaHa?r=0&w=800&h=800&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Rollitos de maíz crujientes sabor chile y limón picante.', um: 'Bolsa' },
+      { id: 32, stock: 15, reserva: 10, categoria: 'snack', nombre: 'TAKIS BLUE HEAT', precio: 26, img: 'https://tse1.mm.bing.net/th/id/OIP.a9ZA7xmbAjGxln48GB7eMQHaHg?r=0&w=1893&h=1920&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Rollitos de maíz crujientes con chile picante.', um: 'Bolsa' },
+      { id: 33, stock: 10, reserva: 8, categoria: 'snack', nombre: 'TAKIS HUACAMOLE', precio: 26, img: 'https://noblecrunch.com/cdn/shop/files/TAKIS-GUACAMOLE-01-071624.jpg?v=1721175623&width=1426', contenido: 'Rollitos de maíz crujientes sabor guacamole con toque picoso.', um: 'Bolsa' },
+      { id: 34, stock: 20, reserva: 12, categoria: 'snack', nombre: 'RUNNERS DE BARCEL', precio: 26, img: 'https://tse3.mm.bing.net/th/id/OIP.GDcCtWYi3xWECbvJ0Aij3gHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Botana crujiente sabor chile y limón.', um: 'Bolsa' },
+      { id: 35, stock: 15, reserva: 10, categoria: 'snack', nombre: 'PRINGLES ORIGINAL (TUBO)', precio: 36, img: 'https://m.media-amazon.com/images/I/71GvH9QK08L._SL1500_.jpg', contenido: 'Papas crujientes sabor original en tubo, sin chile.', um: 'Tubo' },
+      { id: 36, stock: 12, reserva: 8, categoria: 'snack', nombre: 'PRINGLES QUESO CHEDDAR', precio: 36, img: 'https://tse2.mm.bing.net/th/id/OIP.1h7hoooi4-ek2IIGg3xakgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Papas crujientes sabor queso cheddar en tubo.', um: 'Tubo' },
+      { id: 37, stock: 25, reserva: 15, categoria: 'snack', nombre: 'CHEETOS TORCIDITOS QUESO', precio: 26, img: 'https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00750101116772L.jpg', contenido: 'Botana de maíz crujiente sabor queso.', um: 'Bolsa' },
+      { id: 38, stock: 25, reserva: 15, categoria: 'snack', nombre: 'CHEETOS FLAMIN\' HOT PUFFS', precio: 26, img: 'https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00750047803066L.jpg', contenido: 'Botana inflada sabor chile y limón picante.', um: 'Bolsa' },
+      { id: 39, stock: 10, reserva: 8, categoria: 'snack', nombre: 'CREPAS DULCES DE NUTELLA Y PLÁTANO', precio: 25, img: 'https://tse1.mm.bing.net/th/id/OIP.qqPqvIE9zdqx2rPC6WQm_gHaDt?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Crepa dulce rellena de crema de avellana y rodajas de plátano.', um: 'Pieza' },
+      { id: 40, stock: 15, reserva: 10, categoria: 'snack', nombre: 'CHOCORROLES / PASTELITO DE PIÑA Y CHOCOLATE', precio: 22, img: 'https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00000007500227L.jpg', contenido: 'Pastelito cubierto de chocolate con relleno sabor piña.', um: 'Pieza' },
+      { id: 41, stock: 20, reserva: 12, categoria: 'snack', nombre: 'GANSITO / PASTELITO DE FRESA Y CREMA', precio: 25, img: 'https://i5.walmartimages.com.mx/mg/gm/1p/images/product-images/img_large/00750100015310l.jpg', contenido: 'Pastelito cubierto de chocolate con relleno de fresa y crema.', um: 'Pieza' },
+      { id: 42, stock: 30, reserva: 15, categoria: 'snack', nombre: 'MUFFIN DE CHISPAS DE CHOCOLATE', precio: 20, img: 'https://tse1.mm.bing.net/th/id/OIP.bhCuA8iIg9oRp0Iyy2a23wHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Pan tipo muffin suave con chispas de chocolate.', um: 'Pieza' },
+      { id: 43, stock: 15, reserva: 10, categoria: 'snack', nombre: 'YOGURT CON CEREAL', precio: 22, img: 'https://quebuenasazon.com/wp-content/uploads/2020/07/yogurt-con-cereal-500x375.jpg', contenido: 'Vaso de yogurt con cereal y frutas.', um: 'Vaso' },
+      { id: 44, stock: 15, reserva: 10, categoria: 'snack', nombre: 'FLAN NÁPOLES CON CARAMELO', precio: 30, img: 'https://www.pequerecetas.com/wp-content/uploads/2009/07/flan-de-quesitos-casero-receta.jpg', contenido: 'Postre cremoso de flan con caramelo.', um: 'Pieza' },
+      { id: 45, stock: 15, reserva: 10, categoria: 'snack', nombre: 'DORILOCOS / TOSTILOCOS PREPARADOS', precio: 40, img: 'https://th.bing.com/th/id/R.438fa84a74eb5d7b4456bb5a52fee863?rik=5fbsC5QziC5u%2fg&pid=ImgRaw&r=0', contenido: 'Botana preparada con chile, limón, salsa y complementos.', um: 'Bolsa' },
+      { id: 46, stock: 30, reserva: 15, categoria: 'snack', nombre: 'DONAS BIMBO ESPOLVOREADAS (4 PIEZAS)', precio: 25, img: 'https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00750100011242L.jpg', contenido: 'Paquete con 4 donas espolvoreadas con azúcar.', um: 'Paquete' },
+      { id: 47, stock: 35, reserva: 20, categoria: 'snack', nombre: 'MANTECADAS BIMBO (4 PIEZAS)', precio: 25, img: 'https://www.movil.farmaciasguadalajara.com/wcsstore/FGCAS/wcs/products/305251_S_1280_F.jpg', contenido: 'Paquete con 4 mantecadas suaves sabor vainilla.', um: 'Paquete' },
+      { id: 48, stock: 50, reserva: 25, categoria: 'snack', nombre: 'GALLETAS OREO TRADICIONALES', precio: 20, img: 'https://www.movil.farmaciasguadalajara.com/wcsstore/FGCAS/wcs/products/1303090_S_1280_F.jpg', contenido: 'Galletas de chocolate con relleno de crema.', um: 'Paquete' },
+      { id: 49, stock: 35, reserva: 20, categoria: 'snack', nombre: 'MAZAPÁN DE LA ROSA', precio: 8, img: 'https://theartofvape.com/cdn/shop/files/51JnMGuHcAL.jpg?v=1683930900', contenido: 'Dulce suave de cacahuate molido, sin chile.', um: 'Pieza' },
+      { id: 50, stock: 28, reserva: 15, categoria: 'snack', nombre: 'CHOCOLATE KINDER BUENO', precio: 25, img: 'https://cdn0.woolworths.media/content/wowproductimages/large/066527.jpg', contenido: 'Barrita crujiente de oblea con relleno cremoso de leche y avellana cubierta con chocolate.', um: 'Paquete' },
+      { id: 51, stock: 40, reserva: 25, categoria: 'snack', nombre: 'CHOCOLATE BUBULUBU', precio: 10, img: 'https://http2.mlstatic.com/D_NQ_NP_960728-MLM54979544458_042023-O.webp', contenido: 'Bombón cubierto de chocolate con relleno de jalea de fresa.', um: 'Paquete' },
+      { id: 52, stock: 15, reserva: 10, categoria: 'snack', nombre: 'CHOCOLATE SNICKERS', precio: 24, img: 'https://tse2.mm.bing.net/th/id/OIP.v5CZRN51HL6v6-0JaIY0pQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Barra de chocolate con cacahuate, caramelo y nougat.', um: 'Pieza' },
+      { id: 53, stock: 40, reserva: 25, categoria: 'snack', nombre: 'PULPARINDO EXTRA PICANTE', precio: 8, img: 'https://tse4.mm.bing.net/th/id/OIP.1U9QJDE9k8CUmPgVFiBmSgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Dulce suave de tamarindo con chile picante y sal.', um: 'Pieza' },
+      { id: 54, stock: 40, reserva: 25, categoria: 'snack', nombre: 'PULPARINDO DE SANDÍA', precio: 8, img: 'https://americanmarket.es/wp-content/uploads/2023/08/Pulparindo-sandia.jpg', contenido: 'Dulce de tamarindo sabor sandía con toque picosito.', um: 'Pieza' },
+      { id: 55, stock: 38, reserva: 20, categoria: 'snack', nombre: 'CHICLES TRIDENT MENTA', precio: 5, img: 'https://www.fpsf.mx/cdn/shop/products/aaa_4afc1f1d-6f6f-4d7a-8e30-e104ca293be9_1200x1200.jpg?v=1601157601', contenido: 'Goma de mascar sabor menta fresca, sin azúcar.', um: 'Paquete' },
+      { id: 56, stock: 38, reserva: 20, categoria: 'snack', nombre: 'CHICLES TRIDENT FRESA', precio: 5, img: 'https://tse4.mm.bing.net/th/id/OIP.1NVC1xIwNKKnxn8eAUgkZQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Goma de mascar sabor fresa, sin azúcar.', um: 'Paquete' },
+      { id: 57, stock: 25, reserva: 15, categoria: 'snack', nombre: 'CACAHUATES JAPONESES', precio: 15, img: 'https://http2.mlstatic.com/D_NQ_NP_2X_793251-MLM50597021870_072022-F.jpg', contenido: 'Cacahuates crujientes con cubierta de harina y toque de chile suave.', um: 'Bolsa' },
+      { id: 58, stock: 38, reserva: 20, categoria: 'bebida', nombre: 'AGUA EN BOTELLA', precio: 12, img: 'https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00750179166615L.jpg', contenido: 'Agua natural purificada en botella.', um: 'Botella' },
+      { id: 59, stock: 30, reserva: 15, categoria: 'bebida', nombre: 'COCA-COLA ORIGINAL (BOTELLA 600 ML)', precio: 20, img: 'https://static.paodeacucar.com/img/uploads/1/283/11807283.jpg', contenido: 'Refresco de cola sabor original de 600 ml.', um: 'Botella 600 ml' },
+      { id: 60, stock: 30, reserva: 15, categoria: 'bebida', nombre: 'PEPSI ORIGINAL (BOTELLA 600 ML)', precio: 20, img: 'https://tse3.mm.bing.net/th/id/OIP.ngrKsVG_PFEDsnpinGOaRwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Refresco de cola sabor original de 600 ml.', um: 'Botella 600 ml' },
+      { id: 61, stock: 30, reserva: 15, categoria: 'bebida', nombre: 'SPRITE LIMA-LIMÓN (BOTELLA 600 ML)', precio: 20, img: 'https://jumboargentina.vtexassets.com/arquivos/ids/791793-800-auto?v=638291793630230000&width=800&height=auto&aspect=true', contenido: 'Refresco sabor lima-limón de 600 ml.', um: 'Botella 600 ml' },
+      { id: 62, stock: 30, reserva: 15, categoria: 'bebida', nombre: 'FANTA NARANJA (BOTELLA 600 ML)', precio: 20, img: 'https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00750105530377L.jpg', contenido: 'Refresco sabor naranja de 600 ml.', um: 'Botella 600 ml' },
+      { id: 63, stock: 30, reserva: 15, categoria: 'bebida', nombre: 'SIDRAL MUNDET MANZANA (BOTELLA 600 ML)', precio: 20, img: 'https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00750105533998L.jpg', contenido: 'Refresco sabor manzana de 600 ml.', um: 'Botella 600 ml' },
+      { id: 64, stock: 50, reserva: 25, categoria: 'bebida', nombre: 'AGUA PURIFICADA BONAFONT (600 ML)', precio: 12, img: 'https://www.movil.farmaciasguadalajara.com/wcsstore/FGCAS/wcs/products/599425_S_1280_F.jpg?w=240&h=240', contenido: 'Agua natural purificada Bonafont de 600 ml.', um: 'Botella 600 ml' },
+      { id: 65, stock: 50, reserva: 25, categoria: 'bebida', nombre: 'AGUA PURIFICADA BONAFONT (1 LITRO)', precio: 16, img: 'https://tse1.mm.bing.net/th/id/OIP.VfTLYPJluc0MViMAfgZoAAHaIU?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', contenido: 'Agua natural purificada Bonafont de 1 litro.', um: 'Botella 1 L' },
+      { id: 66, stock: 28, reserva: 15, categoria: 'bebida', nombre: 'JUGO BOING MANGO (1 LITRO)', precio: 28, img: 'https://mevak.com.mx/wp-content/uploads/2025/05/250528194343_37_Boing20mango201L.png', contenido: 'Jugo Boing sabor mango en envase de 1 litro.', um: 'Envase 1 L' },
+      { id: 67, stock: 28, reserva: 15, categoria: 'bebida', nombre: 'JUGO BOING GUAYABA (1 LITRO)', precio: 28, img: 'https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00750103940081L.jpg', contenido: 'Jugo Boing sabor guayaba en envase de 1 litro.', um: 'Envase 1 L' },
+      { id: 68, stock: 20, reserva: 10, categoria: 'bebida', nombre: 'ELECTROLIT MORA AZUL (1 LITRO)', precio: 35, img: 'https://i5.walmartimages.com.mx/mg/gm/1p/images/product-images/img_large/00750112517479l.jpg', contenido: 'Bebida rehidratante sabor mora azul de 1 litro.', um: 'Botella 1 L' },
+      { id: 69, stock: 35, reserva: 20, categoria: 'bebida', nombre: 'FUZE TEA DURAZNO (1 LITRO)', precio: 28, img: 'https://www.coca-cola.com/content/dam/onexp/mx/es/brands/fuze-tea/nuevos/fuzetea_durazno_2l.jpg', contenido: 'Té frío sabor durazno de 1 litro.', um: 'Botella 1 L' },
+      { id: 70, stock: 25, reserva: 15, categoria: 'bebida', nombre: 'JUGO JUMEX MANZANA (1 LITRO)', precio: 30, img: 'https://lasfuentes.traslacava.mx/wp-content/uploads/2023/01/JUGO-JUMEX-MANZANA-1-LT.jpg', contenido: 'Jugo Jumex sabor manzana en envase de 1 litro.', um: 'Envase 1 L' },
+      { id: 71, stock: 35, reserva: 20, categoria: 'bebida', nombre: 'BOING DE MANZANA (CARTÓN 500 ML)', precio: 20, img: 'https://i5.walmartimages.com.asr/c3452a84-96cb-47c8-b15c-b2c6cd4b4c1e.16ea1961ef6e7bfd9a7466a0ba9071b2.jpeg', contenido: 'Jugo Boing sabor manzana en cartón de 500 ml.', um: 'Cartón 500 ml' },
+      { id: 72, stock: 35, reserva: 20, categoria: 'bebida', nombre: 'BOING DE UVA (CARTÓN 500 ML)', precio: 20, img: 'https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00000007500318L.jpg', contenido: 'Jugo Boing sabor uva en cartón de 500 ml.', um: 'Cartón 500 ml' },
+      { id: 73, stock: 35, reserva: 20, categoria: 'bebida', nombre: 'BOING DE FRESA (CARTÓN 500 ML)', precio: 20, img: 'https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00000007500316L.jpg', contenido: 'Jugo Boing sabor fresa en cartón de 500 ml.', um: 'Cartón 500 ml' }
+    ];
+
+    let productos = JSON.parse(localStorage.getItem("productosCoppeMarAdmin_v7")) || productosIniciales.map(p => ({ ...p }));
+    let carrito = JSON.parse(localStorage.getItem("carritoCoppeMar_v6")) || [];
+    let favoritos = JSON.parse(localStorage.getItem("favoritosCoppeMar_v6")) || [];
+    let turnoFilaActual = parseInt(localStorage.getItem("turnoFilaCoppeMar")) || 1;
+
+    function obtenerFilaAsignada() {
+      return turnoFilaActual;
+    }
+
+    function alternarSiguienteFila() {
+      turnoFilaActual = turnoFilaActual === 1 ? 2 : 1;
+      localStorage.setItem("turnoFilaCoppeMar", turnoFilaActual);
+    }
+
+    function verificarEstadoHorario() {
+      let elemEstado = document.getElementById('estado-cooperativa');
+      if (!elemEstado) return;
+
+      let ahora = new Date();
+      let horas = ahora.getHours();
+      let minutos = ahora.getMinutes();
+      let tiempoActualMinutos = horas * 60 + minutos;
+
+      let inicioMinutos = 13 * 60 + 40; // 1:40 PM
+      let finMinutos = 20 * 60 + 10;    // 8:10 PM
+
+      if (tiempoActualMinutos >= inicioMinutos && tiempoActualMinutos <= finMinutos) {
+        elemEstado.innerText = "🟢 ¡ABIERTOS (CoppeMar CETis 42)!";
+        elemEstado.style.backgroundColor = "#CAFFBF";
+        elemEstado.style.color = "#1E5128";
+      } else {
+        elemEstado.innerText = "🔴 CERRADO (Horario: 1:40 PM a 8:10 PM)";
+        elemEstado.style.backgroundColor = "#FFADAD";
+        elemEstado.style.color = "#78281F";
+      }
+    }
+
+    setInterval(verificarEstadoHorario, 10000);
+
+    function guardarInventario() {
+      localStorage.setItem("productosCoppeMarAdmin_v7", JSON.stringify(productos));
+    }
+
+    function guardarCarrito() {
+      localStorage.setItem("carritoCoppeMar_v6", JSON.stringify(carrito));
+    }
+
+    function guardarFavoritos() {
+      localStorage.setItem("favoritosCoppeMar_v6", JSON.stringify(favoritos));
+    }
+
+    async function sincronizarDesdeSupabase() {
+      try {
+        const datosSB = await sbObtenerProductos();
+        if (Array.isArray(datosSB) && datosSB.length > 0) {
+          productos = datosSB;
+          guardarInventario();
+          mostrarProductos(productos);
+          cargarInventarioAdmin();
+        }
+      } catch (err) {
+        console.warn("Usando catálogo local como respaldo:", err.message);
+      }
+    }
+
+    function exportarCatalogoJSON() {
+      const blob = new Blob([JSON.stringify(productos, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'productosCoppeMar.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      alert('💾 Catálogo exportado como "productosCoppeMar.json". Guárdalo en tu memoria USB para importarlo en otra compu.');
+    }
+
+    function importarCatalogoJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const datos = JSON.parse(e.target.result);
+          if (!Array.isArray(datos)) {
+            alert('⚠️ El archivo seleccionado no tiene un formato de catálogo válido.');
+            return;
+          }
+          productos = datos;
+          guardarInventario();
+          mostrarProductos(productos);
+          cargarInventarioAdmin();
+          alert('📂 ¡Catálogo importado correctamente en esta computadora!');
+        } catch (err) {
+          alert('❌ No se pudo leer el archivo JSON.');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function mostrarSeccion(secId, evt) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+
+      let seccionTarget = document.getElementById('sec-' + secId);
+      if (seccionTarget) {
+        seccionTarget.classList.add('active');
+      }
+
+      const origen = evt || window.event;
+      if (origen && origen.target) {
+        const btnTab = origen.target.closest('.nav-tab');
+        if (btnTab) {
+          btnTab.classList.add('active');
+          verificarEstadoHorario();
+          return;
+        }
+      }
+
+      const tabCorrespondiente = document.querySelector(`.nav-tab[onclick*="'${secId}'"]`);
+      if (tabCorrespondiente) tabCorrespondiente.classList.add('active');
+
+      verificarEstadoHorario();
+    }
+
+    function mostrarProductos(lista) {
+      const contenedor = document.getElementById('productos-container');
+      if (!contenedor) return;
+      contenedor.innerHTML = '';
+
+      if (lista.length === 0) {
+        contenedor.innerHTML = '<p style="grid-column: 1 / -1; text-align:center; color:#6b7280; padding:20px;">No se encontraron productos con ese criterio.</p>';
+        return;
+      }
+
+      lista.forEach(p => {
+        contenedor.innerHTML += `
+          <div class="tarjeta-producto">
+            <span class="stock-badge">📦 ${p.stock}</span>
+            <span class="cat-tag">${p.categoria}</span>
+            <img src="${p.img || 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80'}" alt="${p.nombre}">
+            <h3>${p.nombre}</h3>
+            <p class="precio">$${p.precio}.00</p>
+            <div class="acciones-tarjeta">
+              <button class="btn-card btn-consultar" onclick="consultarPrecio(${p.id})">🔎 Consultar</button>
+              <button class="btn-card btn-agregar" ${p.stock === 0 ? "disabled" : ""} onclick="agregarAlCarrito(${p.id})">
+                ${p.stock > 0 ? "🛒 Agregar" : "⛔ Agotado"}
+              </button>
+              <button class="btn-card btn-favoritos" onclick="agregarAFavoritos(${p.id})">💖 Favorito</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function consultarPrecio(id) {
+      const p = productos.find(prod => prod.id === id);
+      if (!p) return;
+      verDetalles(id);
+      alert(`El precio de "${p.nombre}" es $${p.precio}.00 MXN`);
+    }
+
+    function verDetalles(id) {
+      const p = productos.find(prod => prod.id === id);
+      const contenedor = document.getElementById('detalle-container');
+      if (!contenedor || !p) return;
+      contenedor.innerHTML = `
+        <img src="${p.img || 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80'}" class="detalle-img">
+        <div class="detalle-info">
+          <p class="precio-destacado">💲 PRECIO: $${p.precio}.00 MXN</p>
+          <p><strong>🏷️ Producto:</strong> ${p.nombre}</p>
+          <p><strong>📝 Contenido:</strong> ${p.contenido || 'No especificado'}</p>
+          <p><strong>📌 Estado:</strong> ${p.stock > 0 ? 'Disponible' : 'Agotado'}</p>
+          <p><strong>📦 Stock:</strong> [${p.stock}]</p>
+          <p><strong>📏 Unidad:</strong> ${p.um || 'Pieza'}</p>
+          <hr style="margin: 8px 0; border: 0; border-top: 1px dashed #70C1B3;">
+          <p style="color: #1A535C; font-weight: 700; font-size: 12px;">🏫 Entregas en CoppeMar CETis 42</p>
+          <p style="color: #1A535C; font-weight: 700; font-size: 12px;">📋 Fila asignada: Fila ${obtenerFilaAsignada()}</p>
+          <p style="color: #4b5563; font-size: 11px;">🕒 Horario: 1:40 PM - 8:10 PM</p>
+        </div>
+      `;
+    }
+
+    function agregarAlCarrito(id) {
+      const p = productos.find(prod => prod.id === id);
+      if (!p) return;
+      if (p.stock <= 0) {
+        alert("⚠️ Este producto no tiene stock a la venta en este momento.");
+        return;
+      }
+
+      let itemInCart = carrito.find(item => item.id === id);
+      if (itemInCart) {
+        if (itemInCart.cantidad < p.stock) {
+          itemInCart.cantidad++;
+        } else {
+          alert("⚠️ Has alcanzado el límite disponible a la venta.");
+          return;
+        }
+      } else {
+        carrito.push({ ...p, cantidad: 1 });
+      }
+
+      guardarCarrito();
+      actualizarCarrito();
+      alert(`"${p.nombre}" fue añadido a tu canasta.`);
+    }
+
+    function actualizarCarrito() {
+      const totalCount = carrito.reduce((sum, p) => sum + p.cantidad, 0);
+      let cartCount = document.getElementById('cart-count');
+      if (cartCount) cartCount.innerText = totalCount;
+
+      const lista = document.getElementById('lista-carrito');
+      if (!lista) return;
+      lista.innerHTML = '';
+      let total = 0;
+
+      if (carrito.length === 0) {
+        lista.innerHTML = '<p style="text-align:center; color:#6b7280;">Tu canasta está vacía.</p>';
+      } else {
+        carrito.forEach((p, index) => {
+          let subtotal = p.precio * p.cantidad;
+          total += subtotal;
+          lista.innerHTML += `
+            <div class="item-modal">
+              <span><strong>${p.nombre}</strong> (${p.cantidad} pzas)</span>
+              <span><strong>$${subtotal}.00</strong></span>
+              <button class="btn-eliminar" onclick="eliminarDelCarrito(${index})">✖</button>
+            </div>
+          `;
+        });
+      }
+      let totalCarrito = document.getElementById('total-carrito');
+      let totalPago = document.getElementById('total-pago');
+      if (totalCarrito) totalCarrito.innerText = total.toFixed(2);
+      if (totalPago) totalPago.innerText = total.toFixed(2);
+    }
+
+    function eliminarDelCarrito(index) {
+      carrito.splice(index, 1);
+      guardarCarrito();
+      actualizarCarrito();
+    }
+
+    function agregarAFavoritos(id) {
+      const p = productos.find(prod => prod.id === id);
+      if (!p) return;
+      if (!favoritos.some(fav => fav.id === id)) {
+        favoritos.push(p);
+        guardarFavoritos();
+        actualizarFavoritos();
+        alert(`"${p.nombre}" guardado en favoritos.`);
+      } else {
+        alert('Este producto ya está en tus favoritos.');
+      }
+    }
+
+    function actualizarFavoritos() {
+      let favCount = document.getElementById('fav-count');
+      if (favCount) favCount.innerText = favoritos.length;
+
+      const lista = document.getElementById('lista-favoritos');
+      if (!lista) return;
+      lista.innerHTML = '';
+
+      if (favoritos.length === 0) {
+        lista.innerHTML = '<p style="text-align:center; color:#6b7280;">No tienes favoritos guardados.</p>';
+      } else {
+        favoritos.forEach((p, index) => {
+          lista.innerHTML += `
+            <div class="item-modal">
+              <span>${p.nombre} <strong>$${p.precio}.00</strong></span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-card btn-agregar" onclick="agregarAlCarrito(${p.id})">🛒 Añadir</button>
+                <button class="btn-eliminar" onclick="eliminarDeFavoritos(${index})">✖</button>
+              </div>
+            </div>
+          `;
+        });
+      }
+    }
+
+    function eliminarDeFavoritos(index) {
+      favoritos.splice(index, 1);
+      guardarFavoritos();
+      actualizarFavoritos();
+    }
+
+    function filtrar(cat) {
+      if (cat === 'todos') {
+        mostrarProductos(productos);
+      } else {
+        const filtrados = productos.filter(p => p.categoria === cat);
+        mostrarProductos(filtrados);
+      }
+    }
+
+    function buscarProducto() {
+      let buscador = document.getElementById('buscador');
+      if (!buscador) return;
+      let texto = buscador.value.toLowerCase();
+      let filtrados = productos.filter(p => p.nombre.toLowerCase().includes(texto));
+      mostrarProductos(filtrados);
+    }
+
+    function abrirCarrito() {
+      cerrarTodosModales();
+      let modalCarrito = document.getElementById('modal-carrito');
+      if (modalCarrito) modalCarrito.style.display = 'flex';
+    }
+
+    function abrirFavoritos() {
+      cerrarTodosModales();
+      let modalFav = document.getElementById('modal-favoritos');
+      if (modalFav) modalFav.style.display = 'flex';
+    }
+
+    function abrirMetodoPago() {
+      cerrarTodosModales();
+      let modalPago = document.getElementById('modal-pago');
+      if (modalPago) modalPago.style.display = 'flex';
+    }
+
+    function cerrarModal(idModal) {
+      let modal = document.getElementById(idModal);
+      if (modal) modal.style.display = 'none';
+    }
+
+    function cerrarTodosModales() {
+      document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+    }
+
+    function mostrarCamposTarjeta(ver) {
+      let boxTarjeta = document.getElementById('box-tarjeta');
+      if (boxTarjeta) boxTarjeta.style.display = ver ? 'block' : 'none';
+    }
+
+    function enviarMensajeContacto() {
+      let nombre = document.getElementById('contacto-nombre').value.trim();
+      let email = document.getElementById('contacto-email').value.trim();
+      let mensaje = document.getElementById('contacto-mensaje').value.trim();
+
+      if (!nombre || !email || !mensaje) {
+        alert("⚠️ Por favor completa todos los campos del formulario de contacto.");
+        return;
+      }
+
+      let ahora = new Date();
+      let mensajes = JSON.parse(localStorage.getItem("mensajesCoppeMar")) || [];
+
+      mensajes.push({
+        nombre: nombre,
+        email: email,
+        mensaje: mensaje,
+        fecha: ahora.toLocaleDateString('es-MX'),
+        hora: ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      localStorage.setItem("mensajesCoppeMar", JSON.stringify(mensajes));
+
+      document.getElementById('contacto-nombre').value = "";
+      document.getElementById('contacto-email').value = "";
+      document.getElementById('contacto-mensaje').value = "";
+
+      alert("🎉 ¡Gracias por tu mensaje! Ha sido enviado con éxito al buzón de la administración.");
+    }
+
+    async function confirmarPago() {
+      if (carrito.length === 0) {
+        alert('La canasta está vacía.');
+        return;
+      }
+
+      let opcionPago = document.querySelector('input[name="pago"]:checked').value;
+
+      if (opcionPago.includes("Tarjeta")) {
+        let num = document.getElementById('tarjeta-num').value;
+        let nom = document.getElementById('tarjeta-nom').value;
+        let exp = document.getElementById('tarjeta-exp').value;
+        let nip = document.getElementById('tarjeta-nip').value;
+
+        if (!num || !nom || !exp || nip.length !== 4) {
+          alert('❌ Llena todos los datos de la tarjeta correctamente (NIP de 4 dígitos).');
+          return;
+        }
+      }
+
+      let filaDeEstaCompra = obtenerFilaAsignada();
+      let ahora = new Date();
+      let dias = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+      let ventas = JSON.parse(localStorage.getItem("ventasCoppeMarAdmin")) || [];
+
+      for (const item of carrito) {
+        let prodOriginal = productos.find(p => p.id === item.id);
+        if (prodOriginal) {
+          prodOriginal.stock -= item.cantidad;
+          if (prodOriginal.stock < 0) prodOriginal.stock = 0;
+
+          try {
+            await sbActualizarProducto(prodOriginal.id, { stock: prodOriginal.stock });
+          } catch (err) {
+            console.error("No se pudo actualizar stock en Supabase:", err);
+          }
+        }
+
+        ventas.push({
+          productoNombre: item.nombre,
+          cantidad: item.cantidad,
+          precio: item.precio * item.cantidad,
+          metodoPago: opcionPago,
+          filaAsignada: `Fila ${filaDeEstaCompra}`,
+          diaNombre: dias[ahora.getDay()],
+          fechaCorta: ahora.toLocaleDateString('es-MX'),
+          fechaISO: ahora.toISOString().split('T')[0],
+          hora: ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }),
+          timestamp: ahora.getTime()
+        });
+      }
+
+      guardarInventario();
+      localStorage.setItem("ventasCoppeMarAdmin", JSON.stringify(ventas));
+
+      alert(`🎉 ¡Pago procesado con éxito!\n\n🏫 Entregas solo en CoppeMar CETis 42\n📋 Recoge tus productos en la FILA ${filaDeEstaCompra}\n🕒 Horario: 1:40 PM - 8:10 PM`);
+
+      alternarSiguienteFila();
+
+      carrito = [];
+      guardarCarrito();
+      actualizarCarrito();
+      mostrarProductos(productos);
+      cerrarModal('modal-pago');
+    }
+
+    function reiniciarPagina() {
+      location.reload();
+    }
+
+    function cerrarSesion() {
+      if (confirm("¿Deseas cerrar sesión?")) {
+        window.location.href = "modificado.html";
+      }
+    }
+
+    const CLAVE_ADMIN = "1234";
+
+    function pedirClaveAdmin() {
+      cerrarTodosModales();
+      let modalAdmin = document.getElementById('modal-clave-admin');
+      if (modalAdmin) modalAdmin.style.display = 'flex';
+      let passAdmin = document.getElementById('pass-admin');
+      if (passAdmin) passAdmin.value = '';
+    }
+
+    function validarClaveAdmin() {
+      let pass = document.getElementById('pass-admin').value;
+      if (pass === CLAVE_ADMIN) {
+        cerrarModal('modal-clave-admin');
+        abrirPanelAdmin();
+      } else {
+        alert("❌ Contraseña incorrecta.");
+      }
+    }
+
+    function abrirPanelAdmin() {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      let panelAdmin = document.getElementById('panel-admin');
+      if (panelAdmin) panelAdmin.classList.add('active');
+      cargarInventarioAdmin();
+      cargarVentasAdmin();
+      cargarMensajesAdmin();
+    }
+
+    function cargarMensajesAdmin() {
+      let mensajes = JSON.parse(localStorage.getItem("mensajesCoppeMar")) || [];
+      let tbody = document.getElementById("tabla-mensajes-body");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      if (mensajes.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No hay mensajes o sugerencias nuevas.</td></tr>`;
+      } else {
+        mensajes.slice().reverse().forEach((m, index) => {
+          let originalIndex = mensajes.length - 1 - index;
+          tbody.innerHTML += `
+            <tr>
+              <td><strong>${m.fecha}</strong><br>${m.hora}</td>
+              <td><strong>${m.nombre}</strong></td>
+              <td><a href="mailto:${m.email}" style="color:#1A535C;">${m.email}</a></td>
+              <td style="text-align: left; padding-left: 15px;">${m.mensaje}</td>
+              <td>
+                <button class="btn-del-prod" onclick="eliminarMensaje(${originalIndex})">🗑️</button>
+              </td>
+            </tr>
+          `;
+        });
+      }
+    }
+
+    function eliminarMensaje(index) {
+      let mensajes = JSON.parse(localStorage.getItem("mensajesCoppeMar")) || [];
+      if (confirm("¿Deseas eliminar este mensaje del buzón?")) {
+        mensajes.splice(index, 1);
+        localStorage.setItem("mensajesCoppeMar", JSON.stringify(mensajes));
+        cargarMensajesAdmin();
+      }
+    }
+
+    function cargarInventarioAdmin() {
+      let tbody = document.getElementById("tabla-gestion-inventario");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      productos.forEach(p => {
+        let reservaActual = p.reserva || 0;
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${p.id}</strong></td>
+            <td><strong>${p.nombre}</strong></td>
+            <td>${p.categoria}</td>
+            <td>$${p.precio}.00</td>
+            <td><strong style="color: #1A535C; font-size: 14px;">${p.stock} pzas</strong></td>
+            <td><strong style="color: #7B2CBF; font-size: 14px;">${reservaActual} pzas</strong></td>
+            <td>
+              <input type="number" id="input-reserva-${p.id}" class="input-mini-stock" value="${reservaActual}" min="0">
+              <button class="btn-save-reserva" onclick="guardarReserva(${p.id})">💾</button>
+            </td>
+            <td>
+              <input type="number" id="traspaso-${p.id}" class="input-mini-stock" value="1" min="1">
+              <button class="btn-traspaso" onclick="pasarAVenta(${p.id})">➕ Venta</button>
+            </td>
+            <td>
+              <button class="btn-del-prod" onclick="eliminarProducto(${p.id})">🗑️</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    async function guardarReserva(id) {
+      let nuevoValor = parseInt(document.getElementById(`input-reserva-${id}`).value);
+      let p = productos.find(x => x.id === id);
+      if (!p) return;
+
+      if (isNaN(nuevoValor) || nuevoValor < 0) {
+        alert("Ingresa una cantidad válida para la reserva.");
+        return;
+      }
+
+      p.reserva = nuevoValor;
+      guardarInventario();
+      cargarInventarioAdmin();
+
+      try {
+        await sbActualizarProducto(p.id, { reserva: nuevoValor });
+        alert(`✅ Reserva de "${p.nombre}" actualizada a ${nuevoValor} piezas en Supabase.`);
+      } catch (err) {
+        console.error("Error al actualizar reserva en Supabase:", err);
+        alert(`⚠️ Se guardó en este equipo, pero Supabase reportó: ${err.message}`);
+      }
+    }
+
+    async function pasarAVenta(id) {
+      let cantidadTraspaso = parseInt(document.getElementById(`traspaso-${id}`).value);
+      let p = productos.find(x => x.id === id);
+      if (!p) return;
+
+      if (isNaN(cantidadTraspaso) || cantidadTraspaso <= 0) {
+        alert("Ingresa una cantidad válida para pasar a venta.");
+        return;
+      }
+
+      if (cantidadTraspaso > (p.reserva || 0)) {
+        alert(`⚠️ No tienes suficientes piezas en el almacén. Solo tienes ${p.reserva || 0} pzas en reserva.`);
+        return;
+      }
+
+      p.reserva -= cantidadTraspaso;
+      p.stock += cantidadTraspaso;
+
+      guardarInventario();
+      mostrarProductos(productos);
+      cargarInventarioAdmin();
+
+      try {
+        await sbActualizarProducto(p.id, { stock: p.stock, reserva: p.reserva });
+        alert(`✅ Se pasaron ${cantidadTraspaso} piezas de "${p.nombre}" al mostrador (guardado en Supabase).`);
+      } catch (err) {
+        console.error("Error al actualizar traspaso en Supabase:", err);
+        alert(`⚠️ Se actualizó en este equipo, pero Supabase reportó: ${err.message}`);
+      }
+    }
+
+    async function eliminarProducto(id) {
+      let p = productos.find(x => x.id === id);
+      if (!p) return;
+      if (confirm(`¿Segura que deseas ELIMINAR el producto "${p.nombre}" del catálogo?`)) {
+        productos = productos.filter(x => x.id !== id);
+        guardarInventario();
+        mostrarProductos(productos);
+        cargarInventarioAdmin();
+
+        try {
+          await sbEliminarProducto(id);
+          alert("Producto eliminado del inventario y de Supabase con éxito.");
+        } catch (err) {
+          console.error("Error al eliminar en Supabase:", err);
+          alert(`⚠️ Se eliminó en este equipo, pero Supabase reportó: ${err.message}`);
+        }
+      }
+    }
+
+    async function agregarNuevoProducto() {
+      let nombre = document.getElementById('nuevo-nombre').value.trim();
+      let precio = parseFloat(document.getElementById('nuevo-precio').value);
+      let stockVenta = parseInt(document.getElementById('nuevo-stock-venta').value) || 0;
+      let stockReserva = parseInt(document.getElementById('nuevo-stock-reserva').value) || 0;
+      let categoria = document.getElementById('nueva-categoria').value;
+      let img = document.getElementById('nueva-img').value.trim();
+      let contenido = document.getElementById('nuevo-contenido').value.trim();
+      let um = document.getElementById('nuevo-um').value.trim();
+
+      if (!nombre || isNaN(precio)) {
+        alert('Por favor ingresa al menos el nombre y el precio del producto.');
+        return;
+      }
+
+      let idConsecutivo = productos.length > 0
+        ? Math.max(...productos.map(p => p.id)) + 1
+        : 1;
+
+      let nuevoProd = {
+        id: idConsecutivo,
+        nombre: nombre.toUpperCase(),
+        precio: precio,
+        stock: stockVenta,
+        reserva: stockReserva,
+        categoria: categoria,
+        img: img ? img : 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80',
+        contenido: contenido ? contenido : 'Producto nuevo agregado desde administración.',
+        um: um ? um : 'Pieza'
+      };
+
+      productos.push(nuevoProd);
+      guardarInventario();
+      mostrarProductos(productos);
+      cargarInventarioAdmin();
+
+      let guardadoEnSB = false;
+      let mensajeErrorSB = "";
+
+      try {
+        await sbCrearProducto(nuevoProd);
+        guardadoEnSB = true;
+      } catch (err) {
+        console.error("Error al guardar en Supabase:", err);
+        mensajeErrorSB = err.message;
+      }
+
+      document.getElementById('nuevo-nombre').value = '';
+      document.getElementById('nuevo-precio').value = '';
+      document.getElementById('nuevo-stock-venta').value = '';
+      document.getElementById('nuevo-stock-reserva').value = '';
+      document.getElementById('nueva-img').value = '';
+      document.getElementById('nuevo-contenido').value = '';
+      document.getElementById('nuevo-um').value = '';
+
+      if (guardadoEnSB) {
+        alert('🎉 ¡Producto guardado exitosamente en el inventario y en Supabase con el ID ' + idConsecutivo + '!');
+      } else {
+        alert('⚠️ Producto guardado en este equipo con ID ' + idConsecutivo + ', pero Supabase lo rechazó (' + mensajeErrorSB + '). Revisa la consola con F12.');
+      }
+    }
+
+    function obtenerRangoSemanaActual() {
+      let hoy = new Date();
+      let diaSemana = hoy.getDay();
+      let diffLunes = hoy.getDate() - diaSemana + (diaSemana === 0 ? -6 : 1);
+
+      let lunes = new Date(hoy.setDate(diffLunes));
+      lunes.setHours(0, 0, 0, 0);
+
+      let viernes = new Date(lunes);
+      viernes.setDate(lunes.getDate() + 4);
+      viernes.setHours(23, 59, 59, 999);
+
+      return { inicioMs: lunes.getTime(), finMs: viernes.getTime() };
+    }
+
+    function limpiarHistorialVentas() {
+      if (confirm("¿Estás segura de eliminar todo el historial de ventas anteriores para reiniciar la semana limpia?")) {
+        localStorage.removeItem("ventasCoppeMarAdmin");
+        cargarVentasAdmin();
+        alert("🧹 Historial borrado con éxito. El panel ahora está listo en $0.00.");
+      }
+    }
+
+    function cargarVentasAdmin() {
+      let ventas = JSON.parse(localStorage.getItem("ventasCoppeMarAdmin")) || [];
+      let tbody = document.getElementById("tabla-ventas-body");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      let hoyISO = new Date().toISOString().split('T')[0];
+      let totalHoy = 0;
+
+      let gananciasDias = { "Lunes": 0, "Martes": 0, "Miércoles": 0, "Jueves": 0, "Viernes": 0 };
+      let productosDias = { "Lunes": {}, "Martes": {}, "Miércoles": {}, "Jueves": {}, "Viernes": {} };
+      let totalSemanaCompleta = 0;
+
+      let rango = obtenerRangoSemanaActual();
+
+      if (ventas.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No hay compras registradas aún.</td></tr>`;
+      } else {
+        ventas.slice().reverse().forEach(v => {
+          if (v.fechaISO === hoyISO) totalHoy += v.precio;
+
+          if (v.timestamp >= rango.inicioMs && v.timestamp <= rango.finMs) {
+            let dia = v.diaNombre;
+            if (gananciasDias[dia] !== undefined) {
+              gananciasDias[dia] += v.precio;
+
+              let nombreProd = v.productoNombre || v.producto;
+              let cantProd = v.cantidad || 1;
+              if (productosDias[dia][nombreProd]) {
+                productosDias[dia][nombreProd] += cantProd;
+              } else {
+                productosDias[dia][nombreProd] = cantProd;
+              }
+            }
+          }
+
+          tbody.innerHTML += `
+            <tr>
+              <td><strong>${v.diaNombre}</strong> (${v.fechaCorta})</td>
+              <td>${v.hora}</td>
+              <td><strong>${v.cantidad ? v.cantidad + 'x ' : ''}${v.productoNombre || v.producto}</strong><br><small style="color:#70C1B3;">[${v.filaAsignada || 'Fila 1'}]</small></td>
+              <td>${v.metodoPago}</td>
+              <td><strong>$${v.precio}.00 MXN</strong></td>
+            </tr>
+          `;
+        });
+      }
+
+      totalSemanaCompleta = gananciasDias["Lunes"] + gananciasDias["Martes"] + gananciasDias["Miércoles"] + gananciasDias["Jueves"] + gananciasDias["Viernes"];
+
+      let totalHoyElem = document.getElementById("total-hoy");
+      let totalSemanaElem = document.getElementById("total-semana-completa");
+      if (totalHoyElem) totalHoyElem.innerText = `$${totalHoy}.00 MXN`;
+      if (totalSemanaElem) totalSemanaElem.innerText = `$${totalSemanaCompleta}.00 MXN`;
+
+      let diasConfig = [
+        { nombre: "Lunes", id: "lunes" },
+        { nombre: "Martes", id: "martes" },
+        { nombre: "Miércoles", id: "miercoles" },
+        { nombre: "Jueves", id: "jueves" },
+        { nombre: "Viernes", id: "viernes" }
+      ];
+
+      diasConfig.forEach(d => {
+        let gananciaElem = document.getElementById(`ganancia-${d.id}`);
+        if (gananciaElem) {
+          gananciaElem.innerText = `$${gananciasDias[d.nombre]}.00`;
+        }
+
+        let contenedorProds = document.getElementById(`prods-${d.id}`);
+        if (contenedorProds) {
+          let prodsObj = productosDias[d.nombre];
+          let llaves = Object.keys(prodsObj);
+
+          if (llaves.length === 0) {
+            contenedorProds.innerHTML = "Sin ventas esta semana";
+          } else {
+            let htmlProd = "";
+            llaves.forEach(prod => {
+              htmlProd += `• ${prodsObj[prod]}x ${prod}<br>`;
+            });
+            contenedorProds.innerHTML = htmlProd;
+          }
+        }
+      });
+    }
+
+    verificarEstadoHorario();
+    mostrarProductos(productos);
+    actualizarCarrito();
+    actualizarFavoritos();
+    sincronizarDesdeSupabase();
+  </script>
+</body>
+</html>
